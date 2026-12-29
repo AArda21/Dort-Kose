@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Dört Köşe arayüzü</title>
+<link rel="stylesheet" href="ui.css"></head><body>
+
+<!-- LOBİ -->
+<section class="ek" id="e-lobi"><div class="zemin z-lobi"></div>
+ <div id="isinlar"></div>
+ <div class="tabela"></div><h1 class="logo" aria-label="Dört Köşe"></h1>
+ <div class="ust sol"><button class="karo" data-git="ayar" aria-label="Ayarlar"><i class="sm s-cark"></i></button><div class="lv l-koyu kupa"><i class="sm s-kupa"></i><b>1240</b></div></div>
+ <div class="ust sag"><button class="lv l-koyu botd" id="botd"><i class="sm s-bot"></i><span><small>Botlar</small><b>Orta</b></span><i class="cubuk"><u></u><u></u><u></u></i></button></div>
+ <div id="sahne"></div>
+ <div class="alt">
+  <button class="lv l-celik yan" data-git="oyunlar"><i class="kapaklar"><u style="background-image:url(../varlik/k-tank.webp)"></u><u style="background-image:url(../varlik/k-yaris.webp)"></u></i><b>Oyunlar</b></button>
+  <button class="lv l-koyu mod" id="mod"><i class="sm s-kupa"></i><span><b>Turnuva</b><small>5 oyun</small></span><i class="sm s-ileri"></i></button>
+  <button class="lv l-sari oyna" data-git="hud"><b>Oyna</b></button>
+  <button class="lv l-celik yan" data-git="karakter"><i class="yuzler"></i><b>Karakterler</b></button>
+ </div>
+</section>
+
+<!-- OYUNLAR -->
+<section class="ek" id="e-oyunlar"><div class="zemin z-menu"></div>
+ <div class="solk"><div class="bas"><button class="karo" data-git="lobi" aria-label="Geri"><i class="sm s-geri"></i></button><h2>Oyunlar</h2></div>
+  <div class="pn p-celik one"><i class="resim" id="oresim"></i><h3 id="oad"></h3><p id="onasil"></p><div class="bilgi"><span><i class="sm" id="osim"></i><em id="otip"></em></span><span><i class="sm s-kisi"></i><em>2-4 kişi</em></span></div><button class="lv l-sari buyuk" data-git="hud"><b>Oyna</b></button></div></div>
+ <div class="sagk"><div class="sekmeler" id="sekme"></div><div class="pn p-kuyu kuyu"><div class="kaydir" id="kartlar"></div></div></div>
+</section>
+
+<!-- KARAKTERLER -->
+<section class="ek" id="e-karakter"><div class="zemin z-menu"></div>
+ <div class="solk"><div class="bas"><button class="karo" data-git="lobi" aria-label="Geri"><i class="sm s-geri"></i></button><h2>Karakterler</h2></div>
+  <div class="vitrin"><div class="hale" id="vhale"></div><div class="isin" id="visin"></div><div class="ped" id="vped"></div><div class="kr" id="vkr"></div>
+   <button class="karo ok1" id="once" aria-label="Önceki"><i class="sm s-geri"></i></button><button class="karo ok2" id="sonra" aria-label="Sonraki"><i class="sm s-ileri"></i></button></div>
+  <div class="lv l-fil vad"><b id="vad"></b></div><button class="lv l-sari buyuk" data-git="lobi"><b>Seç</b></button></div>
+ <div class="sagk"><div class="kisiler" id="kisiler"></div><div class="ikili"><div class="katlar" id="katlar"></div><div class="pn p-kuyu kuyu"><div class="kaydir" id="yuzl"></div></div></div></div>
+</section>
+
+<!-- SONUÇ -->
+<section class="ek" id="e-sonuc"><div class="zemin z-sonuc"></div><div id="konfeti"></div>
+ <div class="lv l-fil baslik"><b>Dört Kale</b></div><div class="lv l-koyu tur"><b>2. oyun</b></div>
+ <div id="kursu"></div>
+ <div class="pn p-celik puan"><h3>Puanlar</h3><div class="ilerle" id="ilerle"></div><div id="satirlar"></div></div>
+ <button class="lv l-sari devam" data-git="lobi"><b>Devam</b></button>
+</section>
+
+<!-- OYUN İÇİ -->
+<section class="ek" id="e-hud"><div class="zemin z-kale"></div>
+ <div class="lv l-koyu sure dn"><i class="sm s-sure"></i><b>0:42</b></div><div class="lv l-koyu sure ust2"><i class="sm s-sure"></i><b>0:42</b></div><div id="koseler"></div>
+ <button class="karo durd" data-git="dur" aria-label="Duraklat"><i class="sk k-dur"></i></button>
+</section>
+
+<!-- AYARLAR (lobinin üstünde açılır) -->
+<section class="ek" id="e-ayar"><div class="perde" data-git="lobi"></div>
+ <div class="pn p-celik pencere pay"><div class="pbas"><h2>Ayarlar</h2><button class="karo kapat" data-git="lobi" aria-label="Kapat"><i class="sk k-kapat"></i></button></div><div id="ayarlar"></div></div>
+</section>
+
+<!-- KURAL SEÇİMİ -->
+<section class="ek" id="e-kural"><div class="zemin z-menu"></div>
+ <div class="kbas"><div class="lv" id="ksecen"></div><div class="lv l-koyu ksira"><i class="kres" id="kres"></i><span><small>Sıradaki</small><b id="kad"></b></span></div></div>
+ <div class="kkart" id="kkart"></div>
+</section>
+
+<!-- OYUN TANITIMI + GERİ SAYIM -->
+<section class="ek" id="e-tanit"><div class="zemin z-kale"></div><div class="perde acik"></div>
+ <div class="pn p-celik tpan" id="tpan"><div class="tkum"><i class="sm" id="tsim"></i><em id="ttip"></em></div><div class="tyaz"><h2 id="tad"></h2><p id="tnasil"></p></div><div class="lv l-sari trozet" id="trozet"></div></div>
+ <div class="sayac" id="sayac" data-y="3"><b>3</b></div>
+</section>
+
+<!-- DURAKLATMA (oyunun üstünde açılır) -->
+<section class="ek" id="e-dur"><div class="perde"></div>
+ <div class="pn p-celik pencere pdur"><div class="pbas"><h2>Duraklatıldı</h2></div>
+  <button class="lv l-sari buyuk" data-git="hud"><i class="sm s-oynat"></i><b>Devam</b></button><button class="lv l-celik" data-git="hud"><i class="sk k-yenile"></i><b>Baştan başla</b></button><button class="lv l-celik" data-git="lobi"><i class="sk k-ev"></i><b>Ana ekran</b></button></div>
+</section>
+<script src="v/veri.js"></script><script src="ui.js"></script></body></html>

@@ -1,0 +1,9 @@
+deneme.keystore
+*.keystore
+*.apk
+*.idsig
+son/cikti3/
+son/film/
+android/out/
+node_modules/
+__pycache__/

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dört Köşe</title>
+<meta name="claude:search" content="Dört Köşe: aynı telefonda dört kişilik 2D parti oyunu. On iki mini oyun, turnuva, 80 karakter. Kapıyı Kır, Dört Kale, Minder, Müdür Geliyor. Turkish local multiplayer party game, one phone four players.">
+<style>
+@font-face{font-family:BC;font-weight:600;src:url(b1.woff2) format("woff2")}
+@font-face{font-family:BC;font-weight:600;src:url(b1x.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:BC;font-weight:800;src:url(b2.woff2) format("woff2")}
+@font-face{font-family:BC;font-weight:800;src:url(b2x.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:BC;font-weight:800;font-style:italic;src:url(b3.woff2) format("woff2")}
+@font-face{font-family:BC;font-weight:800;font-style:italic;src:url(b3x.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+:root{--ink:#141B2D;--pan:#1E2840;--cz:#33405F;--yz:#F3F6FB;--sn:#A9B9D3;--p0:#F0504A;--p1:#2F80ED;--p2:#F5A524;--p3:#22B573}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--yz);font-family:BC,sans-serif;font-weight:800;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#oyun{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;touch-action:none}
+#sahne{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
+#bg{position:absolute;display:block}#c,#kar{position:absolute;left:0;top:0;width:100%;height:100%;display:block}#kar{display:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;background:none;padding:0;margin:0}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.yp,.yk,.yb{display:block;flex:none;background-repeat:no-repeat;border-radius:50%}
+/* köşe tuşları */
+.kose{position:absolute;display:flex;align-items:center;width:calc(34*var(--b));height:calc(15*var(--b));padding:0 calc(2*var(--b)) 0 calc(1.5*var(--b));background:var(--r);border-radius:calc(2.4*var(--b));text-align:left;transition:transform .06s}
+.kose .yp{width:calc(12*var(--b));height:calc(12*var(--b));margin-right:calc(1.8*var(--b));box-shadow:0 0 0 calc(.6*var(--b)) var(--k)}
+.kose div{min-width:0;flex:1}
+.kose b{display:block;font-size:calc(5.2*var(--b));line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kose span{display:block;font-weight:600;font-size:calc(4.4*var(--b));line-height:1.1;white-space:nowrap;letter-spacing:.02em}
+.kose[style*="F5A524"]{color:var(--ink)}
+.su{left:calc(1.6*var(--b));top:calc(1.6*var(--b));transform:rotate(180deg)}.gu{right:calc(1.6*var(--b));top:calc(1.6*var(--b));transform:rotate(180deg)}
+.sa{left:calc(1.6*var(--b));bottom:calc(1.6*var(--b))}.ga{right:calc(1.6*var(--b));bottom:calc(1.6*var(--b))}
+.sa.bs,.ga.bs{transform:scale(.94)}.su.bs,.gu.bs{transform:rotate(180deg) scale(.94)}
+.kose.bos{background:var(--pan);color:var(--yz);box-shadow:inset 0 0 0 calc(.7*var(--b)) var(--r)}
+.kose.elendi{background:var(--ink);color:var(--sn);box-shadow:inset 0 0 0 calc(.7*var(--b)) var(--r)}
+.kol{position:absolute;left:calc(-12*var(--b));top:calc(-12*var(--b));width:calc(24*var(--b));height:calc(24*var(--b));border-radius:50%;background:rgba(20,27,45,.34);box-shadow:inset 0 0 0 calc(.6*var(--b)) rgba(255,255,255,.4);opacity:0;pointer-events:none;will-change:transform}
+.kol i{position:absolute;left:calc(6*var(--b));top:calc(6*var(--b));width:calc(12*var(--b));height:calc(12*var(--b));border-radius:50%;background:var(--r);box-shadow:inset 0 0 0 calc(.7*var(--b)) rgba(255,255,255,.55),0 calc(.8*var(--b)) 0 var(--k)}
+.kol.ac{opacity:.62}.kol.tut{opacity:.95}
+/* ad: dört köşesi dört oyuncunun rengi */
+#logo{position:absolute;left:50%;top:calc(4*var(--b));transform:translateX(-50%);margin:0;padding:calc(3.2*var(--b)) calc(6*var(--b)) calc(2.6*var(--b));font-size:calc(17*var(--b));line-height:.9;font-style:italic;white-space:nowrap;pointer-events:none}
+.kc:before,.kc:after,.kc>s:before,.kc>s:after{content:"";position:absolute;width:calc(5*var(--b));height:calc(5*var(--b));border:0 solid}
+.kc:before{left:0;top:0;border-color:var(--p0);border-width:calc(1.4*var(--b)) 0 0 calc(1.4*var(--b))}
+.kc:after{left:0;bottom:0;border-color:var(--p1);border-width:0 0 calc(1.4*var(--b)) calc(1.4*var(--b))}
+.kc>s:before{right:0;bottom:0;border-color:var(--p2);border-width:0 calc(1.4*var(--b)) calc(1.4*var(--b)) 0}
+.kc>s:after{right:0;top:0;border-color:var(--p3);border-width:calc(1.4*var(--b)) calc(1.4*var(--b)) 0 0}
+.menu{position:absolute;left:0;right:0;bottom:calc(2*var(--b));display:none;justify-content:center;align-items:center;pointer-events:none}
+.d{pointer-events:auto;background:var(--pan);border-radius:calc(2.4*var(--b));font-size:calc(5.4*var(--b));line-height:1;height:calc(13*var(--b));min-height:44px;padding:0 calc(4.4*var(--b));margin:0 calc(.9*var(--b));white-space:nowrap;box-shadow:inset 0 0 0 calc(.4*var(--b)) var(--cz)}
+.d.ana{background:var(--yz);color:var(--ink);font-size:calc(7*var(--b));padding:0 calc(6.6*var(--b));box-shadow:none}
+.d:active{transform:scale(.96)}
+#ayar{position:absolute;left:0;right:0;top:calc(28*var(--b));display:none;justify-content:center;pointer-events:none}
+#ayar button{pointer-events:auto;font-weight:600;font-size:calc(4.6*var(--b));min-height:max(34px,calc(8.4*var(--b)));padding:0 calc(3*var(--b));margin:0 calc(.7*var(--b));background:rgba(20,27,45,.72);border-radius:calc(2*var(--b))}
+#sayi{position:absolute;left:0;right:0;top:50%;margin-top:calc(-22*var(--b));text-align:center;font-size:calc(44*var(--b));line-height:1;font-style:italic;-webkit-text-stroke:calc(2.4*var(--b)) var(--ink);paint-order:stroke fill;opacity:0;pointer-events:none}
+#sayi.v{animation:s .7s ease-out}@keyframes s{0%{opacity:0;transform:scale(1.6)}22%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.9)}}
+#tanit{position:absolute;left:50%;top:calc(3*var(--b));transform:translateX(-50%);display:none;text-align:center;background:var(--ink);border-radius:calc(2.4*var(--b));padding:calc(2.6*var(--b)) calc(6*var(--b)) calc(3*var(--b));width:max-content;max-width:calc(134*var(--b));pointer-events:none}
+#tanit b{display:block;font-size:calc(11*var(--b));line-height:1;font-style:italic}#tanit p{margin:calc(1*var(--b)) 0 0;font-weight:600;font-size:calc(5.2*var(--b));line-height:1.15}
+#okur{display:inline-block;margin-top:calc(1.4*var(--b));background:var(--yz);color:var(--ink);font-size:calc(5*var(--b));line-height:1;padding:calc(1.2*var(--b)) calc(2.6*var(--b));border-radius:calc(1.4*var(--b))}
+#afisk{position:absolute;left:0;right:0;top:calc(4*var(--b));text-align:center;display:none;pointer-events:none}
+#afis{display:inline-block;font-size:calc(12*var(--b));line-height:1;font-style:italic;border-radius:calc(2.4*var(--b));padding:calc(2.2*var(--b)) calc(6*var(--b)) calc(2.6*var(--b))}
+#turno{font-weight:600;font-size:calc(5*var(--b));margin-top:calc(1.4*var(--b))}
+#liste{position:absolute;left:calc(3*var(--b));top:calc(23*var(--b));width:calc(68*var(--b));display:none}#liste.sag{left:auto;right:calc(3*var(--b))}
+#liste div{display:flex;align-items:center;height:calc(12.6*var(--b));margin-bottom:calc(1.2*var(--b));padding-right:calc(3*var(--b));background:var(--ink);border-radius:calc(2*var(--b));overflow:hidden;font-size:calc(5.6*var(--b))}
+#liste div>i:first-child{align-self:stretch;width:calc(9*var(--b));display:flex;align-items:center;justify-content:center;background:var(--r);font-size:calc(7*var(--b))}
+#liste .yp{width:calc(10*var(--b));height:calc(10*var(--b));margin:0 calc(2*var(--b))}
+#liste div:nth-child(n)[style*="F5A524"]>i:first-child{color:var(--ink)}#liste b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#liste span{font-weight:600;font-size:calc(5*var(--b));white-space:pre;color:var(--sn)}
+.tam{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:var(--ink);padding:calc(3*var(--b)) calc(4*var(--b));flex-direction:column}
+.tam button{touch-action:manipulation}
+.bas{flex:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:calc(2.4*var(--b))}.bas h2{margin:0;font-size:calc(9*var(--b));line-height:1;font-style:italic}.bas .d{margin:0;height:calc(11*var(--b))}
+#oyunlar{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-wrap:wrap;align-content:flex-start;margin:0 calc(-1*var(--b))}
+#oyunlar button{position:relative;flex:1 0 calc(25% - 2*var(--b));max-width:calc(25% - 2*var(--b));margin:calc(1*var(--b));background:var(--pan);border-radius:calc(2.4*var(--b));overflow:hidden;text-align:left;padding-bottom:calc(2*var(--b))}
+#oyunlar i{display:block;width:100%;padding-top:48%;background:var(--cz) center/cover}
+#oyunlar b,#oyunlar span{display:block;padding:0 calc(2.6*var(--b));white-space:nowrap}#oyunlar b{font-size:calc(6.4*var(--b));line-height:1.1;margin-top:calc(1.6*var(--b))}#oyunlar span{font-weight:600;font-size:calc(4.4*var(--b));line-height:1.15;color:var(--sn)}
+#slotlar{display:flex;justify-content:center;flex:none}
+#slotlar button{display:flex;align-items:center;font-size:calc(5*var(--b));border-radius:calc(2.4*var(--b));padding:calc(1*var(--b)) calc(3.4*var(--b)) calc(1*var(--b)) calc(1.2*var(--b));margin:0 calc(1*var(--b));background:var(--pan);box-shadow:inset 0 0 0 calc(.7*var(--b)) var(--r)}
+#slotlar .sec{background:var(--r)}
+.yk{width:calc(11*var(--b));height:calc(11*var(--b));margin-right:calc(1.8*var(--b))}
+#kg{flex:1 1 auto;display:flex;min-height:0;margin:calc(2.4*var(--b)) 0}
+#katlar{flex:none;width:calc(38*var(--b));overflow-y:auto;-webkit-overflow-scrolling:touch}
+#katlar button{display:block;width:calc(100% - 2*var(--b));text-align:left;color:var(--sn);border-radius:calc(2*var(--b));font-size:calc(5.4*var(--b));min-height:max(38px,calc(9.6*var(--b)));padding:0 calc(3*var(--b));margin-bottom:calc(.8*var(--b))}
+#katlar .sec{background:var(--yz);color:var(--ink)}
+#izgara{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--pan);border-radius:calc(2.4*var(--b));padding:calc(2*var(--b));display:flex;flex-wrap:wrap;align-content:flex-start}
+#izgara button{width:calc(28*var(--b));margin:calc(.8*var(--b));padding:calc(1.6*var(--b)) 0 calc(1.2*var(--b));border-radius:calc(2*var(--b));text-align:center}
+#izgara p{width:100%;margin:calc(.8*var(--b)) calc(1.4*var(--b)) 0;font-weight:600;font-size:calc(4.8*var(--b));line-height:1.2;color:var(--sn)}
+#izgara .yb{width:calc(20*var(--b));height:calc(20*var(--b));margin:0 auto}
+#izgara span{display:block;font-weight:600;font-size:calc(4.4*var(--b));line-height:1.15;padding-top:calc(1*var(--b));white-space:nowrap}
+#izgara .sec{background:var(--r)}#izgara .dolu{box-shadow:inset 0 0 0 calc(.7*var(--b)) var(--r)}
+#kalt{flex:none;display:flex;justify-content:center}#kalt .d{height:calc(11.4*var(--b))}
+#kural{align-items:center;justify-content:center;background:rgba(20,27,45,.94);text-align:center}
+#kbas{font-size:calc(8*var(--b));line-height:1.05;font-style:italic}#ksira{font-weight:600;font-size:calc(5.4*var(--b));color:var(--sn);margin:calc(1.6*var(--b)) 0 calc(5*var(--b))}
+#kkart{display:flex}#kkart button{width:calc(48*var(--b));min-height:calc(38*var(--b));margin:0 calc(1.6*var(--b));padding:calc(4*var(--b));background:var(--pan);border-radius:calc(2.4*var(--b));box-shadow:inset 0 0 0 calc(.7*var(--b)) var(--r);text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .2s,transform .2s}
+#kkart b{font-size:calc(8.4*var(--b));line-height:1}#kkart span{font-weight:600;font-size:calc(5.2*var(--b));line-height:1.15}#kkart .sec{background:var(--r);transform:scale(1.05)}#kkart .sil{opacity:.3}
+#perde{position:absolute;left:-30%;top:0;width:160%;height:100%;background:linear-gradient(100deg,var(--p0) 0 25%,var(--p1) 25% 50%,var(--p2) 50% 75%,var(--p3) 75%);transform:translateX(-110%);pointer-events:none}
+#perde.v{animation:pr .72s cubic-bezier(.5,0,.5,1)}@keyframes pr{0%{transform:translateX(-110%)}42%,58%{transform:none}100%{transform:translateX(110%)}}
+[data-e=lobi] #lm,[data-e=lobi] #ayar,[data-e=sonuc] #sm,[data-e=kadro] #kadro,[data-e=secim] #secim,[data-e=kural] #kural{display:flex}
+[data-e=ara] #afisk,[data-e=sonuc] #afisk,[data-e=sonuc] #liste,[data-e=geri] #tanit{display:block}
+body:not([data-e=lobi]) #logo,[data-e=bitis] .kose,[data-e=ara] .kose,[data-e=sonuc] .kose,[data-e=kadro] .kose,[data-e=secim] .kose,[data-e=kural] .kose{display:none}
+#yukle{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}#sayi.v,#perde.v{animation:none}#sayi.v{opacity:1}[data-e=lobi] #sayi,[data-e=oyun] #sayi{opacity:0}}
+</style>
+</head>
+<body data-e="lobi">
+<div id="oyun">
+<div id="sahne"><img id="bg" alt=""><canvas id="c" aria-label="Oyun sahnesi, dört karakter"></canvas><canvas id="kar"></canvas></div>
+<h1 id="logo" class="kc">Dört Köşe<s></s></h1>
+<div id="ayar"><button id="bot">Botlar: orta</button><button id="ses">Ses açık</button></div>
+<div id="tanit"><b id="oad"></b><p id="onasil"></p><span id="okur"></span></div>
+<div id="sayi" aria-live="assertive"></div><div id="afisk"><span id="afis"></span><div id="turno"></div></div><div id="liste"></div>
+<div class="menu" id="lm"><button class="d" id="oyunsec">Oyun seç</button><button class="d ana" id="basla">Turnuva</button><button class="d" id="kadroac">Karakterler</button></div>
+<div class="menu" id="sm"><button class="d ana" id="tekrar">Tekrar oyna</button><button class="d" id="digerleri">Başka oyun</button><button class="d" id="menu">Ana ekran</button></div>
+<div id="secim" class="tam menu2"><div class="bas"><h2>Oyun seç</h2><button class="d" id="geri">Ana ekran</button></div><div id="oyunlar"></div></div>
+<div id="kadro" class="tam menu2">
+<div id="slotlar"></div>
+<div id="kg"><div id="katlar"></div><div id="izgara"></div></div>
+<div id="kalt"><button class="d" id="karis">Karıştır</button><button class="d ana" id="kapat">Tamam</button></div>
+</div>
+<div id="kural" class="tam menu2"><div id="kbas"></div><div id="ksira"></div><div id="kkart"></div></div>
+<div id="perde"></div>
+<div id="yukle">Yükleniyor…</div>
+</div>
+<script>window.onerror=function(){if(!window.__ok){var y=document.getElementById("yukle");if(y)y.textContent="Bu telefonda Android System WebView eski. Play Store'dan güncelleyip tekrar aç."}}</script>
+<script src="oyun.js"></script>
+</body>
+</html>

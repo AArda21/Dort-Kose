@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Dört Köşe</title>
+<meta name="claude:search" content="Dört Köşe: aynı telefonda dört kişilik 2D parti oyunu. 21 mini oyun, turnuva, 80 karakter. Yarış Pisti, Tank, Çarpışan Araba, Boya Savaşı, Dört Kale, Tüf Tüf, Kapıyı Kır. Türkçe. Turkish local multiplayer party game, one phone four players, joystick.">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body data-e="bos">
+<div id="oyun">
+<div id="dunya"><img id="bg" alt=""><canvas id="c" aria-label="Oyun sahnesi"></canvas><canvas id="kar"></canvas></div>
+<div id="hudk"></div>
+<button class="karo durd" id="durB" aria-label="Duraklat"><i class="sk k-dur"></i></button>
+<div id="afisk"><div class="lv" id="afis"><b></b></div></div>
+<section class="ek" id="e-tanit">
+ <div class="pn p-celik tpan" id="tpan"><div class="tkum"><i class="sm" id="tsim"></i><em id="ttip"></em></div><div class="tyaz"><h2 id="tad"></h2><p id="tnasil"></p></div><div class="lv l-sari trozet" id="trozet"></div></div>
+ <div class="sayac" id="sayac" data-y="3"><b>3</b></div>
+</section>
+<canvas id="vc" aria-hidden="true"></canvas>
+<section class="ek" id="e-lobi">
+ <div id="koseler"></div>
+ <h1 class="logo2" aria-label="Dört Köşe"><svg viewBox="0 0 700 140" aria-hidden="true"><g font-family="Logo" font-size="82" text-anchor="middle" transform="translate(356,94) skewX(-6)"><text y="7" fill="#A8321A" stroke="#A8321A" stroke-width="22" stroke-linejoin="round">DÖRT KÖŞE</text><text fill="#FF6B2C" stroke="#FF6B2C" stroke-width="16" stroke-linejoin="round">DÖRT KÖŞE</text><text fill="#FFF8E8">DÖRT KÖŞE</text></g></svg></h1>
+ <button class="oyna2" id="oynaB"><b>OYNA</b></button>
+ <div class="bar"><button class="lv l-fil" data-git="secim"><i class="sm s-kol"></i><b>Oyunlar</b></button><button class="lv l-fil mod" id="mod"><i class="sm s-kupa"></i><span><b>Turnuva</b><small>5 oyun</small></span></button><button class="lv l-fil" data-git="kadro"><i class="sm s-kisi"></i><b>Karakterler</b></button><button class="karo" data-git="ayar" aria-label="Ayarlar"><i class="sm s-cark"></i></button></div>
+</section>
+<section class="ek" id="e-oyunlar"><div class="zemin z-menu"></div>
+ <div class="solk"><div class="bas"><button class="karo" data-git="lobi" aria-label="Geri"><i class="sm s-geri"></i></button><h2>Oyunlar</h2></div>
+  <div class="pn p-celik one"><i class="resim" id="oresim"></i><h3 id="oyad"></h3><p id="oynasil"></p><div class="bilgi"><span><i class="sm" id="osim"></i><em id="otip"></em></span><span><i class="sm s-kisi"></i><em>2-4 kişi</em></span></div><button class="lv l-sari buyuk" id="oyunB"><b>Oyna</b></button></div></div>
+ <div class="sagk"><div class="sekmeler" id="sekme"></div><div class="pn p-kuyu kuyu"><div class="kaydir" id="kartlar"></div></div></div>
+</section>
+<section class="ek" id="e-karakter">
+ <div class="solk"><div class="bas"><button class="karo" data-git="lobi" aria-label="Geri"><i class="sm s-geri"></i></button><span></span><button class="karo" id="karis" aria-label="Karıştır"><i class="sm s-zar"></i></button></div>
+  <button class="vdok" id="vdok" aria-label="Sevincini göster"></button>
+  <div class="valt"><button class="karo" id="once" aria-label="Önceki"><i class="sm s-geri"></i></button><div class="lv vad"><b id="vad"></b></div><button class="karo" id="sonra" aria-label="Sonraki"><i class="sm s-ileri"></i></button></div></div>
+ <div class="sagk"><div class="kisiler" id="kisiler"></div><div class="ikili"><div class="katlar" id="kkat"></div><div class="pn p-kuyu kuyu"><div class="kaydir" id="yuzl"></div></div></div><button class="lv l-sari buyuk tamam" data-git="lobi"><b>Tamam</b></button></div>
+</section>
+<section class="ek" id="e-sonuc">
+ <div class="lv l-fil baslik"><b id="snad"></b></div><div class="lv l-koyu tur" id="snalt"><b></b></div>
+ <div class="pn p-celik puan"><h3 id="snbas">Puanlar</h3><div class="ilerle" id="ilerle"></div><div id="satirlar"></div></div>
+ <button class="lv l-sari devam" id="devamB"><b>Devam</b></button>
+<div class="yeniden"><button class="lv l-celik" id="baskaB"><b>Başka oyun</b></button><button class="lv l-celik" id="anaB"><b>Ana ekran</b></button></div></section>
+<section class="ek" id="e-kural"><div class="zemin z-menu"></div>
+ <div class="kbas"><div class="lv" id="ksecen"></div><div class="lv l-koyu ksira"><i class="kres" id="kres"></i><span><small>Sıradaki</small><b id="kad"></b></span></div></div>
+ <div class="kkart" id="kkart"></div>
+</section>
+<section class="ek" id="e-ayar"><div class="perde" data-kapat="ayar"></div>
+ <div class="pn p-celik pencere pay"><div class="pbas"><h2>Ayarlar</h2><button class="karo kapat" data-kapat="ayar" aria-label="Kapat"><i class="sk k-kapat"></i></button></div><div id="ayarlar"></div></div>
+</section>
+<section class="ek" id="e-dur"><div class="perde"></div>
+ <div class="pn p-celik pencere pdur"><div class="pbas"><h2>Duraklatıldı</h2></div>
+  <button class="lv l-sari buyuk" id="durD"><i class="sm s-oynat"></i><b>Devam</b></button><button class="lv l-celik" id="durY"><i class="sk k-yenile"></i><b>Baştan başla</b></button><button class="lv l-celik" id="durA"><i class="sk k-ev"></i><b>Ana ekran</b></button></div>
+</section>
+<div id="perde"></div>
+<div id="yukle">Yükleniyor…</div>
+</div>
+<script>window.onerror=function(){if(!window.__ok){var y=document.getElementById("yukle");if(y)y.textContent="Bu telefonda Android System WebView eski. Play Store'dan güncelleyip tekrar aç."}}</script>
+<script src="oyun.js"></script>
+</body>
+</html>

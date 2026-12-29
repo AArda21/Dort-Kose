@@ -1,0 +1,216 @@
+/* İnsan kategorisi: 8 mahalle karakteri. karakter.js + rig.js sonrası yüklenir. */
+(function () {
+'use strict';
+const D = Dost, { pz, el, uzuv, yuzey, cizgi, damla, gozler, agiz, allik, ara } = D.yardim;
+const R = Math.PI / 180, n1 = v => Math.round(v * 10) / 10; let say = 0;
+D.yeniMalzeme({
+  insan_ten1: ['#F0BC90', '#C06A50', '#FFE4C6', '#FFF1DE'], insan_ten2: ['#E2A472', '#A65638', '#FFD3A4', '#FFE7C8'],
+  insan_ten3: ['#FBD3BC', '#D67F78', '#FFF0E2', '#FFFFFF'], insan_ten4: ['#A8693F', '#64302F', '#DDA06C', '#F3C798'],
+  insan_ten5: ['#D08E5A', '#8F4632', '#F6C48E', '#FFDDB4'], insan_ten6: ['#FFDCC2', '#E08A7C', '#FFF4E4', '#FFFFFF'],
+  insan_ten7: ['#F6C3A8', '#C96C64', '#FFE5D2', '#FFF4EA'],
+  insan_sacKestane: ['#7A4630', '#3C1C28', '#B87A50', '#DDA878'], insan_sacGece: ['#2E2B45', '#12101F', '#6A6F9E', '#A7B4E0'],
+  insan_sacKina: ['#A9472F', '#5C1C2C', '#E08A54', '#F8B98A'], insan_sacSiyah: ['#40303C', '#1C1222', '#7A5E68', '#A88C92'],
+  insan_sacSari: ['#F0BE58', '#B8692E', '#FFE6A0', '#FFF4CC'], insan_sacMor: ['#9A62DC', '#51298F', '#CFA2FA', '#E9D0FF'],
+  insan_sacKizil: ['#E8743A', '#A2352C', '#FFB070', '#FFD3A2'], insan_sacAk: ['#FBF6F0', '#BFAFC4', '#FFFFFF', '#FFFFFF'],
+  insan_kobalt: ['#3E6BE0', '#20329A', '#86B2FF', '#BBD6FF'], insan_limon: ['#FFCF45', '#DE8424', '#FFEE9E', '#FFF8D4'],
+  insan_altin: ['#FFC83A', '#B96A1C', '#FFF0A4', '#FFFBE0'], insan_kum: ['#D9B98C', '#94694F', '#F8E2BC', '#FFF2D8'],
+  insan_turkuaz: ['#1FAFA6', '#0F5A76', '#7DE6D2', '#BFF7E8'], insan_deri: ['#8A4A34', '#4A2029', '#C98558', '#E9B384'],
+  insan_beyaz: ['#FFF9F0', '#C9B2C4', '#FFFFFF', '#FFFFFF'], insan_gul: ['#E0558F', '#8E2566', '#FF9EC0', '#FFCBDD'],
+  insan_hirka: ['#5E9C8F', '#2B5663', '#A4D9C6', '#CDF2E2'], insan_corap: ['#E7B695', '#B3705F', '#FFDCC0', '#FFEBD8'],
+  insan_hardal: ['#EBB02C', '#B3651F', '#FFDD80', '#FFEFBE'], insan_lacivert: ['#44528F', '#212450', '#8292D2', '#B5C2F2'],
+  insan_kiremit: ['#D8573E', '#8C2A3A', '#FF9C7C', '#FFC8B0'], insan_portakal: ['#FF8A2E', '#C9472B', '#FFC078', '#FFDFB4'],
+  insan_gecemavi: ['#3B3A6B', '#1C183D', '#7674B8', '#A9A8E2'], insan_seker: ['#FF6FA5', '#B52F7C', '#FFB4CF', '#FFD9E6'],
+  insan_fistik: ['#90CC42', '#3C8A3E', '#D8F690', '#F0FFC8'],
+  insan_mercan: ['#F2543F', '#A8253F', '#FF9A7E', '#FFC7B2'], insan_gok: ['#3FB2EC', '#1F62AC', '#9ADFFF', '#CFF1FF'],
+  insan_kot: ['#5D86BC', '#2E4680', '#A3C6EA', '#CDE3F8'], insan_zumrut: ['#3E9A5E', '#1B5350', '#8AD794', '#C0F2BE'],
+  insan_tutun: ['#8C6244', '#4B2C31', '#C4966A', '#E2BD92'], insan_cam: ['#F4FBFF', '#A9C6DC', '#FFFFFF', '#FFFFFF'],
+});
+/* ---- ortaklar ---- */
+const kirp = (d, ic) => { const i = 'insan' + (++say); return `<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})">${ic}</g>`; };
+const ko = m => D.malzeme[m][1];
+const bant = (A, E, C, w, a, b, ek, m, n = 's') => yuzey(uzuv(A, E, C, w, a, b, ek, true), m, n);
+// başın gövdeye düşen yumuşak gölgesi
+const temas = (d, B, k, m, r = 28) => { const p = B([k.bas[0] + 2, -k.h + 6]); return kirp(d, `<ellipse cx="${n1(p[0])}" cy="${n1(p[1])}" rx="${k.w * 1.02}" ry="${r}" fill="${ko(m)}" opacity=".5" filter="url(#y7)"/>`); };
+// kol: kumaş t1'e kadar, sonra ten
+const kol = (k, A, E, C, y, kum, t1, ek, man) => D.elCiz(k.deri, k.kol[2] * 1.14, C, E, y) + (t1 < .92 ? yuzey(uzuv(A, E, C, k.kol), k.deri, 'm') : '') + bant(A, E, C, k.kol, 0, t1, ek, kum, 'm') + (man ? bant(A, E, C, k.kol, t1 - .1, t1 + .03, ek + 1.5, man) : '');
+// kaş: her ifade için, kalın ve kadife
+const KAS = { sikis: [0, -5.5, 2, 5.5], agla: [0, -7, 1, 7], kizgin: [5, 6, -1, -6], gergin: [7, 5.5, -1, -5.5], mutlu: [-3, 1, 5, -1], sakin: [0, 1.5, 3, -1.5] };
+const kaslar = (yz, P, dy, u, w, m) => { const [d, e1, kv, e2] = KAS[yz] || KAS.sakin; return [[P.sol, e1, 1], [P.sag, e2, .92]].map(([p, e, f], i) => { const x = p[0], y = p[1] - dy + d, q = i ? [w * .95, w, w * .55] : [w * .55, w, w * .95]; return yuzey(uzuv([x - u * f, y - e], [x, y - kv * 2], [x + u * f, y + e], q), m, 's'); }).join(''); };
+const terle = (yz, a, b) => yz === 'sikis' || yz === 'gergin' ? damla(a[0], a[1], .95, -16) + damla(b[0], b[1], .8, 16) : '';
+const cicek = (B, x, y, r, tac, goz) => { const c = B([x, y]); let d = ''; for (let i = 0; i < 5; i++) { const t = (i * 72 + x) * R; d += el(c[0] + Math.cos(t) * r * .62, c[1] + Math.sin(t) * r * .62, r * .5, r * .42, i * 72 + x); } return `<path d="${d}" fill="${tac}"/><circle cx="${n1(c[0])}" cy="${n1(c[1])}" r="${r * .34}" fill="${goz}"/>`; };
+const diz = (E, C, a, t = .6) => Math.abs(a[2]) < 10 ? [E[0] * (1 - t) + C[0] * t, E[1]] : E;
+const kemer = (rx, ry, y, a0, a1, w) => { const U = [], I = [], n = 12; for (let i = 0; i <= n; i++) { const t = (a0 + (a1 - a0) * i / n) * R, c = Math.cos(t), z = Math.sin(t); U.push([c * (rx + w), y + z * (ry + w)]); I.unshift([c * (rx - w), y + z * (ry - w)]); } return pz([...U, ...I]); };
+const cil = (L, r) => L.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="2.300" fill="${r}" opacity=".55"/>`).join('');
+const kulak = (x, y, a, b, m) => yuzey(el(x, y, a, b, -8), m, 's') + `<path d="${el(x + a * .12, y + 1, a * .45, b * .5, -8)}" fill="${ko(m)}" opacity=".4"/>`;
+
+/* ============ 1. MC Fırtına ============ */
+D.kayit({ id: 'rapci', ad: 'MC Fırtına', kat: 'insan', renk: '#3E6BE0', koyu: '#20329A', acik: '#A9C8FF', iris: '#8A5526', kas: '#5A3022',
+  w: 58, h: 88, L: 46, bas: [8, -44], kol: [25, 27, 22], kolL: 82, bacak: [33, 34, 31], ayak: 1.42, deri: 'insan_ten1',
+  ayakCiz: (p, r, y) => D.ayakkabi('insan_beyaz', 'insan_limon', 'insan_kobalt', p, r, y, 1.27),
+  bacakCiz(A, E, C, a) { E = diz(E, C, a, .85); if (Math.abs(a[2]) < 10) C = [C[0], C[1] - 5]; const u = uzuv(A, E, C, this.bacak, 0, .93, 0, true); return yuzey(u, 'insan_kum', 'm') + bant(A, E, C, this.bacak, .8, .95, 2.5, 'insan_kum') + kirp(u, [.42, .55].map(t => { const p = ara(ara(A, E, t), ara(E, C, t), t); return cizgi([[p[0] - 30, p[1] - 3], [p[0] - 8, p[1] + 5], [p[0] + 12, p[1] + 1]], 3, ko('insan_kum'), .35); }).join('')); },
+  kolCiz(A, E, C, y) { return D.elCiz(this.deri, 17, C, E, y) + bant(A, E, C, this.kol, 0, .9, 0, 'insan_kobalt', 'm') + bant(A, E, C, [18, 18, 18], .8, .93, 2, 'insan_lacivert'); },
+  govde(G, B, yz, k) { const d = G([[-30, -94], [30, -94], [56, -74], [68, -36], [70, 6], [60, 24], [0, 30], [-60, 24], [-70, 6], [-68, -36], [-56, -74]]);
+    return yuzey(d, 'insan_kobalt', 'l') + kirp(d, `<path d="${G([[-74, -44], [0, -36], [74, -44], [74, -26], [0, -18], [-74, -26]])}" fill="#FFCF45" opacity=".95"/><path d="${G([[-74, -22], [0, -14], [74, -22], [74, -16], [0, -8], [-74, -16]])}" fill="#FFF9F0" opacity=".9"/>`)
+      + yuzey(G([[-34, -6], [0, -3], [34, -6], [44, 18], [0, 23], [-44, 18]]), 'insan_kobalt', 's') + yuzey(G([[-64, 10], [0, 19], [64, 10], [64, 27], [0, 35], [-64, 27]]), 'insan_lacivert', 's') + temas(d, B, k, 'insan_kobalt', 34); },
+  on(G, B) { let z = ''; for (let i = 0; i <= 10; i++) { const t = i / 10, p = ara(ara([-40, -84], [6, -2], t), ara([6, -2], [52, -84], t), t), c = B(p); z += el(c[0], c[1], 8.6, 6.6, (i % 2 ? 60 : -10) + (t - .5) * -90); }
+    const m = B([6, -30]), S = []; for (let i = 0; i < 10; i++) { const a = (i * 36 - 90) * R, r = i % 2 ? 5.5 : 11.5; S.push([m[0] + Math.cos(a) * r, m[1] + Math.sin(a) * r]); }
+    return yuzey(G([[-62, -92], [-36, -110], [30, -112], [66, -94], [60, -72], [26, -60], [-20, -60], [-56, -72]]), 'insan_kobalt', 'm') + yuzey(z, 'insan_altin', 's') + yuzey(el(m[0], m[1], 18, 18), 'insan_altin', 's') + `<path d="${pz(S, true, .05)}" fill="#B96A1C" opacity=".75"/>`; },
+  kafa(yz) { const c = yz === 'sikis' ? 6 : 0, P = { sol: [-12, 8], sag: [50, 7], a: 13, b: 16.5, kas: 'none' };
+    const b = pz([[0, -56], [46, -50], [70 + c * .5, -18], [75 + c, 14], [68 + c, 44], [42, 62], [2, 67], [-38, 61], [-66 - c, 42], [-74 - c, 10], [-68, -24], [-44, -50]]);
+    return yuzey(pz([[-60, -46], [-84, -30], [-92, -4], [-84, 10], [-90, 26], [-70, 30], [-54, 10], [-44, -30]]), 'insan_sacKestane', 'm') + yuzey(b, 'insan_ten1', 'l') + kulak(-72, 18, 12, 16, 'insan_ten1')
+      + yuzey(pz([[-66, -40], [-80, -14], [-72, 4], [-64, -6], [-56, 2], [-50, -18], [-40, -36]]), 'insan_sacKestane', 's') + yuzey(pz([[50, -40], [62, -20], [70, -2], [78, -10], [78, -34], [64, -46]]), 'insan_sacKestane', 's')
+      + kirp(b, allik(-36, 34, 22, 15) + allik(62, 32, 14, 13))
+      + gozler(this, yz, P) + kaslar(yz, P, 26, 13, 3.8, 'insan_sacKestane') + yuzey(pz([[16, 18], [24, 16], [33, 20], [32, 28], [22, 30], [13, 27]]), 'insan_ten1', 's') + agiz(21, 41, .86, yz)
+      + yuzey(pz([[-56, -40], [-52, -82], [-34, -104], [10, -109], [46, -102], [62, -80], [68, -40], [30, -34], [-20, -34]]), 'insan_limon', 'm')
+      + yuzey(pz([[-62, -62], [-20, -56], [24, -56], [70, -62], [88, -44], [100, -26], [90, -19], [48, -31], [4, -35], [-40, -30], [-84, -14], [-97, -20], [-84, -42]]), 'insan_limon', 'm')
+      + cizgi([[-86, -26], [-42, -40], [4, -44], [48, -41], [90, -28]], 2, ko('insan_limon'), .5) + cizgi([[-54, -66], [-20, -60], [24, -60], [64, -67]], 2.4, ko('insan_limon'), .55)
+      + yuzey(pz([[8, -98], [-4, -80], [6, -80], [0, -66], [20, -86], [10, -86], [18, -98]], true, .04), 'insan_kobalt', 's') + terle(yz, [-92, -40], [100, -4]); } });
+
+/* ============ 2. Kadir Abi ============ */
+D.kayit({ id: 'delikanli', ad: 'Kadir Abi', kat: 'insan', renk: '#1FAFA6', koyu: '#0F5A76', acik: '#9BEBDD', iris: '#7A4A22', kas: '#2E2B45',
+  w: 46, h: 82, L: 50, bas: [7, -51], kol: [18, 16, 11], kolL: 70, bacak: [19, 15, 11], ayak: .9, kalcaX: .36, deri: 'insan_ten2',
+  ayakCiz: () => '', pabuc: (p, r, y) => `<g transform="translate(${n1(p[0])},${n1(p[1])}) rotate(${n1(r)}) scale(${y},1)">${yuzey(pz([[-18, -14], [-4, -19], [12, -13], [32, -3], [54, -7], [64, -11], [60, 1], [42, 11], [-16, 12], [-22, 2]]), 'insan_deri', 's')}${yuzey(pz([[-21, 7], [-6, 9], [30, 8], [52, 1], [44, 13], [6, 14], [-4, 18], [-20, 18]], true, .1), 'insan_sacGece', 's')}${cizgi([[2, -11], [16, -5], [30, 0]], 2.6, '#FFE2BE', .85)}</g>`,
+  bacakCiz(A, E, C, a) { E = diz(E, C, a); const w = this.bacak, u = uzuv(A, E, C, w, 0, .95, 0, true); return (D.yardim.yuzey(uzuv(A, E, C, [9, 9, 9], .7, 1), 'insan_ten2', 's') + yuzey(u, 'insan_turkuaz', 'm') + kirp(u, cizgi([[A[0] - 10, A[1]], ara(ara(A, E, .5), ara(E, C, .5), .5).map((v, i) => v - (i ? 0 : 7)), [C[0] - 5, C[1]]], 4.5, '#FFF9F0', .95))) + this.pabuc(a, a[2], a[3]); },
+  kolCiz(A, E, C, y) { const u = uzuv(A, E, C, this.kol, 0, .92, 0, true); return D.elCiz(this.deri, 13.5, C, E, y) + yuzey(u, 'insan_turkuaz', 'm') + kirp(u, cizgi([[A[0] - 5, A[1] - 4], ara(ara(A, E, .5), ara(E, C, .5), .5), C], 4.5, '#FFF9F0', .95)) + bant(A, E, C, this.kol, .83, .95, 1.5, 'insan_beyaz'); },
+  govde(G, B, yz, k) { const d = G([[-24, -92], [24, -92], [50, -82], [54, -60], [42, -28], [34, 4], [18, 13], [-18, 13], [-34, 4], [-40, -28], [-52, -60], [-50, -82]]), t = B([12, -26]);
+    return yuzey(d, 'insan_turkuaz', 'm') + yuzey(G([[-8, -96], [28, -96], [22, -72], [10, -52], [-2, -72]]), 'insan_ten2', 's') + cizgi([B([-4, -84]), B([10, -66]), B([24, -84])], 3, '#FFC83A')
+      + yuzey(G([[-22, -98], [-8, -92], [2, -72], [9, -52], [-6, -60], [-22, -80]]), 'insan_beyaz', 's') + yuzey(G([[42, -94], [28, -92], [18, -72], [11, -52], [26, -62], [38, -80]]), 'insan_beyaz', 's')
+      + cizgi([B([10, -52]), B([11, -20]), B([8, 10])], 2.6, '#D8F7EE') + yuzey(G([[-37, 0], [0, 8], [37, 0], [35, 12], [0, 20], [-35, 12]]), 'insan_turkuaz', 's') + temas(d, B, k, 'insan_turkuaz', 24)
+      + yuzey(uzuv(B([44, -86]), B([4, -50]), B([-42, -16]), [4.5, 4.5, 4.5]), 'insan_sacGece', 's') + yuzey(G([[-40, -46], [-8, -56], [2, -50], [8, -30], [2, -22], [-28, -12], [-38, -18], [-44, -36]]), 'insan_sacGece', 's') + cizgi([B([-36, -36]), B([-18, -42]), B([0, -46])], 2.6, '#FFC83A') + yuzey(el(...B([1, -44]), 3.6, 3.6), 'insan_altin', 's'); },
+  kafa(yz) { const c = yz === 'sikis' ? 6 : 0, P = { sol: [-8, 5], sag: [44, 4], a: 11.5, b: 14.5, kas: 'none' };
+    const b = pz([[0, -62], [36, -56], [57, -32], [61 + c * .7, 2], [61 + c, 34], [50, 58], [32, 73], [10, 75], [-18, 66], [-42 - c, 44], [-54, 12], [-56, -24], [-38, -52]]);
+    const sac = pz([[-46, 26], [-58, 14], [-68, -14], [-78, -44], [-66, -78], [-30, -98], [16, -106], [56, -102], [80, -84], [76, -60], [58, -48], [60, -30], [46, -38], [14, -44], [-16, -42], [-36, -28], [-42, 0]]);
+    return yuzey(b, 'insan_ten2', 'l') + kirp(b, allik(-30, 34, 18, 13, .8) + allik(56, 32, 11, 12, .8) + `<path d="${pz([[-50, 34], [-20, 44], [20, 62], [56, 42], [70, 80], [-50, 80]])}" fill="#5B5670" opacity=".16" filter="url(#y3)"/>`)
+      + yuzey(sac, 'insan_sacGece', 'm') + cizgi([[-62, -30], [-46, -62], [-8, -82], [40, -84]], 5, '#8FA2E8', .55) + cizgi([[-58, -56], [-36, -80], [8, -95], [52, -93]], 4.5, '#E6EEFF', .9) + cizgi([[-48, -20], [-34, -48], [4, -62], [54, -64]], 3, '#8FA2E8', .5)
+      + kulak(-50, 14, 10, 15, 'insan_ten2') + gozler(this, yz, P) + kaslar(yz, P, 24, 13, 4.6, 'insan_sacGece')
+      + yuzey(pz([[20, 0], [28, 8], [37, 22], [32, 30], [20, 31], [10, 27], [15, 14]]), 'insan_ten2', 's') + agiz(22, 51, .74, yz)
+      + `<path d="${uzuv([20, 37], [8, 35], [-6, 43], [2.8, 3, .6])}${uzuv([24, 37], [35, 35], [47, 42], [2.8, 3, .6])}" fill="#2E2B45"/>`
+      + `<path d="M62,-112 q2,10 12,12 q-10,2 -12,12 q-2,-10 -12,-12 q10,-2 12,-12Z" fill="#fff"/>` + terle(yz, [-76, 0], [80, -26]); } });
+
+/* ============ 3. Nermin Teyze ============ */
+D.kayit({ id: 'teyze', ad: 'Nermin Teyze', kat: 'insan', renk: '#E0558F', koyu: '#8E2566', acik: '#FFB6D0', iris: '#4C8A6A', kas: '#A9472F',
+  w: 62, h: 78, L: 48, bas: [8, -42], kol: [22, 21, 14], kolL: 76, bacak: [22, 20, 13], ayak: 1.02, kalcaX: .3, deri: 'insan_ten3',
+  ayakCiz: () => '', pabuc(p, r, y) { return `<g transform="translate(${n1(p[0])},${n1(p[1])}) rotate(${n1(r)}) scale(${y},1)">${yuzey(pz([[-20, -10], [0, -16], [20, -11], [36, -4], [40, 7], [28, 12], [-18, 12], [-23, 2]]), 'insan_corap', 's')}${yuzey(pz([[-25, 8], [0, 9], [30, 7], [45, 6], [44, 15], [-16, 17], [-27, 15]]), 'insan_beyaz', 's')}${yuzey(pz([[8, -17], [24, -14], [40, -5], [46, 6], [40, 11], [12, 11], [5, -2]]), 'insan_gul', 's')}${yuzey(el(26, -13, 7.5, 7), 'insan_limon', 's')}</g>`; },
+  bacakCiz(A, E, C, a, yz) { E = diz(E, C, a); const w = this.bacak, et = uzuv(A, E, C, [28, 27, 24], 0, .5, 0, true); return (yuzey(uzuv(A, E, C, w), 'insan_corap', 'm') + bant(A, E, C, w, .74, .86, 2.5, 'insan_hirka') + (yz === 'kizgin' ? yuzey(et, 'insan_gul', 'm') + kirp(et, [.12, .3, .44].map((t, i) => { const p = ara(ara(A, E, t), ara(E, C, t), t); return cicek(q => q, p[0] + (i % 2 ? 11 : -8), p[1] + (i % 2 ? 8 : -4), 9, i % 2 ? '#FFE9A8' : '#FFF9F0', '#FF9A42'); }).join('') + `<path d="${uzuv(A, E, C, [40, 40, 40], .5, .53, 0, true)}" fill="none" stroke="#FFD0E0" stroke-width="4" opacity=".8"/>`) : '')) + this.pabuc(a, a[2], a[3]); },
+  kolCiz(A, E, C, y) { return kol(this, A, E, C, y, 'insan_hirka', .84, 0, 'insan_hirka'); },
+  govde(G, B, yz, k) { const d = G([[-26, -88], [26, -88], [46, -70], [56, -40], [70, -6], [79, 22], [44, 31], [0, 33], [-44, 31], [-78, 22], [-68, -6], [-56, -40], [-46, -70]]);
+    return yuzey(d, 'insan_gul', 'l') + kirp(d, [[4, -58, 9], [20, -36, 10], [-8, -30, 9], [8, -8, 11], [36, -8, 9], [-20, 6, 11], [26, 16, 11], [56, 10, 10], [-52, 18, 10], [0, 24, 9]].map((q, i) => cicek(B, q[0], q[1], q[2], i % 2 ? '#FFE9A8' : '#FFF9F0', i % 2 ? '#F2543F' : '#FF9A42')).join('') + cizgi([B([-80, 20]), B([-40, 28]), B([0, 30]), B([40, 28]), B([80, 20])], 4, '#FFD0E0', .8))
+      + yuzey(G([[-30, -90], [-10, -88], [-16, -56], [-24, -22], [-28, 8], [-40, 14], [-72, 6], [-68, -18], [-58, -44], [-48, -72]]), 'insan_hirka', 'm') + yuzey(G([[34, -90], [22, -86], [34, -56], [46, -24], [50, 6], [60, 10], [74, 4], [70, -16], [60, -44], [50, -72]]), 'insan_hirka', 'm')
+      + [[-23, -46], [-29, -22], [-33, 0]].map(q => yuzey(el(...B(q), 4, 4), 'insan_limon', 's')).join('') + temas(d, B, k, 'insan_gul', 26); },
+  kafa(yz) { const c = yz === 'sikis' ? 6 : 0, P = { sol: [-14, 8], sag: [46, 7], a: 11.5, b: 14.5, kas: 'none' };
+    const b = pz([[0, -58], [40, -50], [62, -22], [74 + c, 14], [72 + c, 40], [46, 59], [14, 64], [-24, 61], [-60 - c, 46], [-75 - c, 16], [-64, -20], [-40, -48]]);
+    const cer = (x, y, f) => { const q = pz([[x - 21 * f, y - 10], [x - 8 * f, y - 16], [x + 12 * f, y - 16], [x + 22 * f, y - 8], [x + 19 * f, y + 13], [x + 2 * f, y + 20], [x - 16 * f, y + 14]]); return `<path d="${q}" fill="#F4FBFF" opacity=".55"/><path d="${q}" fill="none" stroke="#8E2566" stroke-width="4.600"/>`; };
+    return yuzey(el(-20, -92, 33, 29, -10), 'insan_sacKina', 'm') + cizgi([[-42, -92], [-30, -108], [-8, -106], [-2, -90], [-16, -80], [-28, -88], [-20, -96]], 3, ko('insan_sacKina'), .5) + yuzey(pz([[-48, -76], [-20, -84], [12, -78], [10, -66], [-20, -70], [-46, -62]]), 'insan_limon', 's')
+      + yuzey(b, 'insan_ten3', 'l') + kirp(b, allik(-42, 36, 24, 17) + allik(62, 34, 15, 15))
+      + yuzey(pz([[-72, 14], [-84, -14], [-74, -48], [-42, -72], [4, -79], [48, -70], [74, -42], [76, -8], [68, 4], [62, -16], [44, -36], [16, -46], [-10, -42], [-34, -26], [-52, -8], [-60, 12]]), 'insan_sacKina', 'm')
+      + cizgi([[-60, -28], [-34, -52], [6, -64]], 3, '#F8B98A', .6) + cizgi([[12, -48], [18, -62], [8, -74]], 3, ko('insan_sacKina'), .45)
+      + kulak(-68, 20, 10, 14, 'insan_ten3') + yuzey(el(-70, 38, 6.5, 6.5), 'insan_beyaz', 's')
+      + cizgi([[-62, 8], [-46, 6], [-35, 2]], 4.4, '#8E2566') + cizgi([[8, 8], [16, 4], [25, 7]], 4.4, '#8E2566') + cer(-14, 10, 1) + cer(46, 9, .95)
+      + gozler(this, yz, P) + kaslar(yz, P, 31, 13, 3.4, 'insan_sacKina') + yuzey(pz([[10, 22], [18, 19], [27, 23], [26, 31], [17, 33], [8, 30]]), 'insan_ten3', 's') + agiz(18, 44, .84, yz) + `<circle cx="46" cy="44" r="2.600" fill="#7A3A2E" opacity=".8"/>` + terle(yz, [-92, -30], [90, -24]); } });
+
+/* ============ 4. Poyraz ============ */
+D.kayit({ id: 'caliskan', ad: 'Poyraz', kat: 'insan', renk: '#EBB02C', koyu: '#A85A1C', acik: '#FFE08E', iris: '#8A4E22', kas: '#40303C',
+  w: 36, h: 62, L: 44, bas: [6, -48], kol: [15, 14, 11], kolL: 72, bacak: [18, 15, 13], ayak: .92, deri: 'insan_ten4',
+  ayakCiz: () => '', pabuc: (p, r, y) => D.ayakkabi('insan_deri', 'insan_beyaz', 'insan_beyaz', p, r, y, .82),
+  bacakCiz(A, E, C, a) { E = diz(E, C, a); return (bant(A, E, C, this.bacak, .5, 1, -3, 'insan_beyaz') + bant(A, E, C, this.bacak, 0, .82, 0, 'insan_lacivert', 'm') + bant(A, E, C, this.bacak, .72, .84, 2.5, 'insan_kot')) + this.pabuc(a, a[2], a[3]); },
+  kolCiz(A, E, C, y) { return kol(this, A, E, C, y, 'insan_hardal', .86, 0, 'insan_hardal'); },
+  arka(G, B) { return yuzey(G([[-72, -64], [-66, -112], [-54, -112], [-56, -64]], 0), 'insan_limon', 's') + yuzey(G([[-67, -110], [-60, -126], [-53, -110], [-60, -106]]), 'insan_ten6', 's') + yuzey(G([[-104, -60], [-112, -98], [-94, -102], [-86, -62]]), 'insan_gok', 's') + [0, 1, 2].map(i => cizgi([B([-109 + i * 1.5, -90 + i * 10]), B([-101 + i * 1.5, -92 + i * 10])], 2.4, '#1F62AC', .8)).join('')
+      + yuzey(G([[-22, -72], [-54, -80], [-90, -74], [-106, -42], [-106, -6], [-84, 12], [-46, 12], [-20, 4]]), 'insan_kiremit', 'l') + yuzey(G([[-56, -32], [-88, -34], [-112, -28], [-114, -4], [-100, 8], [-66, 8], [-54, -4]]), 'insan_kiremit', 's') + yuzey(G([[-26, -76], [-60, -86], [-94, -78], [-110, -48], [-88, -40], [-52, -44]]), 'insan_lacivert', 's') + yuzey(el(...B([-84, -39]), 6, 7), 'insan_altin', 's'); },
+  govde(G, B, yz, k) { const d = G([[-18, -70], [18, -70], [36, -54], [41, -26], [38, 4], [20, 13], [-20, 13], [-38, 4], [-41, -26], [-36, -54]]), Z = (y, r) => { const L = []; for (let i = -5; i <= 5; i++) L.push(B([i * 9, y + (i % 2 ? 5 : -5)])); return `<path d="M${L.map(q => q.map(n1).join(',')).join('L')}" fill="none" stroke="${r}" stroke-width="5" stroke-linejoin="round"/>`; };
+    return yuzey(d, 'insan_hardal', 'm') + kirp(d, Z(-30, '#FFF9F0') + Z(-18, '#D8573E')) + yuzey(G([[-38, 2], [0, 9], [38, 2], [36, 12], [0, 20], [-36, 12]]), 'insan_hardal', 's') + temas(d, B, k, 'insan_hardal', 20)
+      + yuzey(uzuv(B([-24, -64]), B([-14, -40]), B([-32, -10]), [5.5, 5.5, 5]), 'insan_kiremit', 's') + yuzey(uzuv(B([26, -64]), B([38, -40]), B([36, -12]), [5, 5, 4.5]), 'insan_kiremit', 's'); },
+  on: (G, B) => yuzey(G([[-26, -78], [6, -72], [38, -78], [38, -60], [26, -50], [4, -46], [-18, -50], [-28, -60]]), 'insan_hardal', 's') + cizgi([B([-24, -62]), B([4, -56]), B([34, -62])], 2.2, ko('insan_hardal'), .5),
+  kafa(yz) { const c = yz === 'sikis' ? 6 : 0, P = { sol: [-15, 8], sag: [49, 7], a: 13.5, b: 17.5, kas: 'none' };
+    const b = pz([[0, -70], [48, -62], [78, -28], [80, 6], [66 + c, 34], [44, 54], [18, 62], [-10, 59], [-42 - c, 42], [-68, 14], [-76, -14], [-68, -46], [-38, -66]]);
+    let s = ''; [[-78, -6, 19], [-86, -34, 23], [-74, -64, 26], [-46, -86, 28], [-10, -98, 29], [26, -94, 27], [56, -78, 25], [76, -52, 21], [84, -28, 15]].forEach(q => s += el(q[0], q[1], q[2], q[2]));
+    s += pz([[-84, -24], [-70, -70], [-10, -96], [52, -80], [80, -40], [60, -42], [40, -50], [20, -44], [0, -52], [-22, -42], [-40, -44], [-56, -24], [-64, -2], [-78, 0]]);
+    const cer = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F4FBFF" opacity=".24"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#1B5350" stroke-width="7"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#4FC79A" stroke-width="4.200"/>` + cizgi([[x - r * .72, y - r * .3], [x - r * .5, y - r * .62], [x - r * .2, y - r * .78]], 3.4, '#fff', .85);
+    return yuzey(b, 'insan_ten4', 'l') + kirp(b, allik(-40, 38, 17, 12) + allik(64, 32, 12, 11)) + yuzey(s, 'insan_sacSiyah', 'm') + [[-62, -46, 19], [62, -56, 18], [-38, -70, 21], [36, -74, 21], [-2, -78, 23]].map(q => yuzey(el(q[0], q[1], q[2], q[2] * .92), 'insan_sacSiyah', 'm') + cizgi([[q[0] - q[2] * .5, q[1] - q[2] * .1], [q[0] - q[2] * .25, q[1] - q[2] * .5], [q[0] + q[2] * .2, q[1] - q[2] * .55]], 2.8, '#A88C92', .5)).join('') + kulak(-72, 14, 11, 15, 'insan_ten4')
+      + cizgi([[-66, 6], [-54, 4], [-44, 6]], 5, '#2E8F72') + cizgi([[14, 6], [18, 3], [22, 6]], 5, '#2E8F72') + cer(-15, 8, 28) + cer(49, 7, 26.5)
+      + gozler(this, yz, P) + kaslar(yz, P, 37, 13, 3.8, 'insan_sacSiyah') + yuzey(pz([[12, 26], [19, 23], [27, 26], [26, 33], [18, 35], [11, 32]]), 'insan_ten4', 's') + (yz === 'sikis' ? cizgi([[12, 47], [15, 44], [19, 47], [23, 44], [27, 47]], 3.2, '#3A1420') : agiz(19, 45, .76, yz)) + terle(yz, [-98, 0], [98, 4]); } });
+
+/* ============ 5. Golcü Eda ============ */
+D.kayit({ id: 'golcu', ad: 'Golcü Eda', kat: 'insan', renk: '#86C53A', koyu: '#357A38', acik: '#D6F29A', iris: '#8A5526', kas: '#5A3022',
+  w: 45, h: 76, L: 58, bas: [7, -46], kol: [18, 16, 13], kolL: 68, bacak: [25, 21, 15], ayak: 1.02, deri: 'insan_ten5',
+  ayakCiz: () => '', pabuc: (p, r, y) => `<g transform="translate(${n1(p[0])},${n1(p[1])}) rotate(${n1(r)}) scale(${y},1)">${[-14, 2, 18, 32].map(x => `<rect x="${x - 4}" y="8" width="8" height="10" rx="3" fill="#C9B2C4"/>`).join('')}${yuzey(pz([[-22, -20], [-6, -24], [10, -18], [26, -8], [44, -2], [47, 8], [38, 13], [-18, 13], [-26, 3]]), 'insan_mercan', 's')}${cizgi([[-14, 6], [6, 3], [22, -5]], 4, '#FFF9F0')}</g>`,
+  bacakCiz(A, E, C, a) { E = diz(E, C, a); const w = this.bacak; return (yuzey(uzuv(A, E, C, w), 'insan_ten5', 'm') + bant(A, E, C, w, .6, .98, 2, 'insan_beyaz', 'm') + bant(A, E, C, w, .58, .68, 3.5, 'insan_fistik') + bant(A, E, C, [28, 28, 27], 0, .44, 0, 'insan_lacivert', 'm') + bant(A, E, C, [28, 28, 27], .37, .45, .6, 'insan_beyaz')) + this.pabuc(a, a[2], a[3]); },
+  kolCiz(A, E, C, y) { return kol(this, A, E, C, y, 'insan_fistik', .42, 4, 'insan_beyaz') + bant(A, E, C, this.kol, .8, .9, 1.5, 'insan_mercan'); },
+  govde(G, B, yz, k) { const d = G([[-24, -84], [24, -84], [48, -70], [52, -44], [46, -10], [44, 10], [22, 16], [-22, 16], [-44, 10], [-45, -10], [-50, -44], [-47, -70]]);
+    return yuzey(G([[-42, -8], [42, -8], [46, 12], [20, 22], [-20, 22], [-46, 12]]), 'insan_lacivert', 's') + yuzey(d, 'insan_fistik', 'm') + kirp(d, `<path d="${G([[-60, -78], [-60, -52], [60, 6], [60, -20]], 0)}" fill="#FFF9F0" opacity=".95"/>`)
+      + yuzey(G([[-14, -90], [8, -84], [32, -90], [28, -76], [10, -64], [-10, -76]]), 'insan_beyaz', 's') + temas(d, B, k, 'insan_fistik', 24)
+      + `<path d="M${[[20, -28], [20, -44], [6, -44], [6, -30], [20, -30], [19, -16], [8, -12]].map(q => B(q).map(n1).join(',')).join('L')}" fill="none" stroke="#20329A" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/>`; },
+  kafa(yz, kare) { const c = yz === 'sikis' ? 6 : 0, P = { sol: [-11, 9], sag: [46, 8], a: 12.5, b: 16, kas: 'none' }, i = +kare[1] || 0, sal = kare[0] === 't' ? -16 : kare[0] === 'k' ? -30 : kare[0] === 'a' ? 16 : Math.sin(i) * 6;
+    const b = pz([[0, -60], [40, -56], [63, -32], [66 + c * .7, 4], [65 + c, 34], [46, 56], [16, 63], [-16, 61], [-48 - c, 46], [-62, 20], [-66, -12], [-56, -42], [-30, -57]]);
+    return `<g data-p="uclar">${yuzey(uzuv([-60, -30], [-88, -34 + sal * .4], [-116, -12 + sal], [6, 9, 11], 0, 1, 0, true), 'insan_mercan', 's')}${yuzey(uzuv([-60, -26], [-80, -14 + sal * .3], [-96, 16 + sal], [6, 9, 10], 0, 1, 0, true), 'insan_mercan', 's')}</g>`
+      + `<g transform="rotate(${n1(-sal * .5)} -40 -80)">${yuzey(pz([[-36, -76], [-44, -100], [-70, -116], [-100, -108], [-118, -84], [-117, -56], [-108, -40], [-103, -56], [-94, -46], [-88, -64], [-76, -72], [-52, -68]]), 'insan_sacKestane', 'm')}${cizgi([[-52, -92], [-76, -98], [-98, -84], [-105, -66]], 3, '#DDA878', .55)}</g>` + yuzey(el(-38, -80, 9, 14, -40), 'insan_mercan', 's')
+      + yuzey(pz([[-62, -16], [-74, -44], [-56, -74], [-34, -80], [-20, -92], [4, -86], [22, -95], [42, -80], [58, -76], [66, -56], [72, -32], [40, -40], [0, -44], [-40, -36]]), 'insan_sacKestane', 'm') + cizgi([[-54, -52], [-30, -68], [2, -74]], 3, '#DDA878', .55) + cizgi([[14, -62], [34, -72], [52, -66]], 3, '#DDA878', .5)
+      + yuzey(b, 'insan_ten5', 'l') + kirp(b, allik(-34, 36, 18, 13) + allik(58, 34, 12, 12)) + yuzey(pz([[-58, -34], [-69, -10], [-64, 8], [-57, 4], [-52, -14], [-46, -34]]), 'insan_sacKestane', 's') + kulak(-64, 18, 11, 16, 'insan_ten5')
+      + yuzey(pz([[-70, -30], [-40, -48], [0, -57], [40, -53], [68, -38], [71, -21], [40, -34], [0, -38], [-40, -30], [-68, -12]]), 'insan_mercan', 's') + cizgi([[-66, -22], [-38, -39], [0, -47], [40, -43], [68, -30]], 4, '#FFF9F0', .95) + yuzey(el(-68, -24, 9, 11, 20), 'insan_mercan', 's')
+      + gozler(this, yz, P) + kaslar(yz, P, 26, 13, 4.4, 'insan_sacKestane') + `<g opacity=".92">${cizgi([[-46, 30], [-30, 34]], 4.6, '#FFF9F0')}${cizgi([[-44, 39], [-28, 43]], 4.6, '#F2543F')}</g>`
+      + yuzey(pz([[15, 18], [23, 15], [32, 21], [31, 29], [21, 31], [12, 28]]), 'insan_ten5', 's') + (yz === 'sikis' ? cizgi([[12, 45], [16, 41], [20, 45], [25, 41], [29, 45]], 3.3, '#5A1D2C') : agiz(20, 43, .88, yz)) + terle(yz, [-90, 10], [86, -10]); } });
+
+/* ============ 6. Pikselle ============ */
+const orgu = (A, B1, C, w) => { let s = ''; const N = 6, nokta = t => ara(ara(A, B1, t), ara(B1, C, t), t), yon = t => { const a = nokta(Math.max(0, t - .02)), b = nokta(Math.min(1, t + .02)); return Math.atan2(b[1] - a[1], b[0] - a[0]) / R; };
+  const e = nokta(1), ye = yon(1), F = (p, r) => { const c = Math.cos(r * R), n = Math.sin(r * R); return q => [p[0] + q[0] * c - q[1] * n, p[1] + q[0] * n + q[1] * c]; }, f = F(e, ye);
+  s += yuzey(pz([[-4, -8], [14, -14], [34, -8], [26, -1], [38, 5], [18, 12], [-4, 8]].map(f)), 'insan_sacMor', 's');
+  for (let i = N - 1; i >= 0; i--) { const t = (i + .5) / N, g = F(nokta(t), yon(t)), q = w * (1.05 - t * .38); s += yuzey(pz([[-q * .75, 0], [-q * .45, -q * .92], [q * .35, -q * .9], [q * .95, -q * .1], [q * .5, q * .1]].map(g)), 'insan_sacMor', 's') + yuzey(pz([[-q * .75, -q * .1], [q * .1, -q * .12], [q * .9, q * .1], [q * .35, q * .92], [-q * .45, q * .92]].map(g)), 'insan_sacMor', 's'); }
+  return s + yuzey(el(...f([-1, 0]), 7, 11, ye), 'insan_seker', 's'); };
+const PK = [[1, 0], [3, 0], [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [1, 2], [2, 2], [3, 2], [2, 3]];
+const pikselKalp = (x, y, s, r, a = 0) => `<g transform="translate(${n1(x)},${n1(y)}) rotate(${n1(a)}) scale(${s})">${PK.map(q => `<rect x="${q[0] - 2.5}" y="${q[1] - 2}" width="1.060" height="1.060" fill="${r}"/>`).join('')}<rect x="-1.500" y="-1" width="1" height="1" fill="#fff"/></g>`;
+D.kayit({ id: 'gamer', ad: 'Pikselle', kat: 'insan', renk: '#9A62DC', koyu: '#51298F', acik: '#DDBEFF', iris: '#2AA8B8', kas: '#6A3BB0',
+  w: 40, h: 68, L: 46, bas: [6, -48], kol: [19, 20, 16], kolL: 80, bacak: [17, 15, 13], ayak: 1.12, deri: 'insan_ten7',
+  ayakCiz: () => '', pabuc: (p, r, y) => D.ayakkabi('insan_seker', 'insan_beyaz', 'insan_beyaz', p, r, y, 1),
+  bacakCiz(A, E, C, a) { E = diz(E, C, a); const w = this.bacak; return (yuzey(uzuv(A, E, C, w), 'insan_ten7', 'm') + bant(A, E, C, w, .5, .98, 1, 'insan_beyaz', 'm') + bant(A, E, C, w, .56, .64, 2, 'insan_sacMor') + bant(A, E, C, w, .71, .79, 2, 'insan_sacMor') + bant(A, E, C, [21, 21, 21], 0, .3, 0, 'insan_kot', 'm')) + this.pabuc(a, a[2], a[3]); },
+  kolCiz(A, E, C, y) { return kol(this, A, E, C, y, 'insan_gecemavi', .87, 0, 'insan_gok'); },
+  govde(G, B, yz, k) { const d = G([[-20, -76], [20, -76], [40, -60], [50, -30], [54, 4], [28, 15], [-28, 15], [-54, 4], [-50, -30], [-40, -60]]), p = B([10, -28]), e = B([20, -28]);
+    return yuzey(d, 'insan_gecemavi', 'm') + kirp(d, `<path d="${G([[-60, -78], [60, -78], [60, -56], [8, -48], [-60, -56]])}" fill="#3FB2EC"/><path d="${G([[-60, -57], [8, -49], [60, -57], [60, -52], [8, -44], [-60, -52]])}" fill="#FFF9F0"/>`) + yuzey(G([[-54, 2], [0, 10], [54, 2], [51, 14], [0, 23], [-51, 14]]), 'insan_gok', 's') + temas(d, B, k, 'insan_gecemavi', 22) + pikselKalp(p[0], p[1], 7, '#FF6FA5', Math.atan2(e[1] - p[1], e[0] - p[0]) / R); },
+  kafa(yz, kare) { const c = yz === 'sikis' ? 5 : 0, P = { sol: [-12, 10], sag: [48, 9], a: 14, b: 18, kas: 'none' }, i = +kare[1] || 0, q = kare[0], s1 = q === 't' ? [-46, -40] : q === 'k' ? [-40, -76 - 16 * (i % 2)] : q === 'o' ? [-34, -20] : q === 'p' ? [6, -30] : [Math.sin(i / 6 * 6.28) * 8, 0], s2 = q === 'k' ? [30, -50] : q === 't' ? [-20, 4] : [0, 0];
+    const b = pz([[0, -60], [44, -52], [68, -22], [71 + c, 14], [58 + c, 42], [34, 58], [14, 64], [-10, 60], [-46 - c, 46], [-66 - c, 20], [-68, -14], [-44, -50]]);
+    return `<g data-p="orgu">${q === 't' ? '' : orgu([62, 28], [92 + s2[0] * .4, 48 + s2[1] * .3], [88 + s2[0], 92 + s2[1]], 15)}${orgu([-62, 26], [-106 + s1[0] * .3, 52 + s1[1] * .2], [-100 + s1[0], 128 + s1[1]], 20)}</g>`
+      + yuzey(pz([[-4, -84], [48, -76], [80, -36], [84, 14], [66, 42], [0, 50], [-60, 46], [-86, 16], [-82, -36], [-50, -74]]), 'insan_sacMor', 'm') + yuzey(b, 'insan_ten7', 'l') + kirp(b, allik(-34, 36, 21, 15) + allik(62, 34, 14, 13))
+      + yuzey(pz([[-68, 26], [-80, -6], [-76, -46], [-46, -78], [4, -86], [52, -76], [78, -42], [80, 0], [71, 18], [68, -8], [60, -30], [48, -27], [38, -40], [22, -26], [8, -40], [-12, -24], [-26, -34], [-46, -14], [-58, 6]]), 'insan_sacMor', 'm')
+      + cizgi([[-62, -34], [-38, -60], [2, -70], [36, -66]], 5, '#EBD6FF', .65) + cizgi([[8, -44], [12, -58], [6, -72]], 2.6, ko('insan_sacMor'), .4) + cizgi([[-26, -38], [-18, -54], [-14, -66]], 2.6, ko('insan_sacMor'), .4)
+      + yuzey(kemer(80, 92, 0, 181, 359, 7), 'insan_seker', 's') + yuzey(kemer(83, 96, 0, 226, 314, 7), 'insan_gecemavi', 's')
+      + gozler(this, yz, P) + kaslar(yz, P, 28, 13, 3.2, 'insan_sacMor') + yuzey(pz([[16, 25], [22, 22], [29, 25], [28, 30], [22, 32], [16, 30]]), 'insan_ten7', 's') + agiz(20, 42, .82, yz)
+      + yuzey(el(80, 8, 11, 25), 'insan_seker', 's') + yuzey(el(-74, 12, 17, 30), 'insan_gecemavi', 's') + yuzey(el(-82, 12, 20, 28), 'insan_seker', 'm') + yuzey(el(-85, 12, 12, 17), 'insan_gok', 's') + pikselKalp(-85, 13, 3.3, '#FFF9F0')
+      + cizgi([[-78, 38], [-60, 58], [-28, 62]], 4.6, '#3B3A6B') + yuzey(el(-22, 60, 9, 7, 10), 'insan_seker', 's') + terle(yz, [-104, -34], [102, -28]); } });
+
+/* ============ 7. Zıpır ============ */
+D.kayit({ id: 'kaykay', ad: 'Zıpır', kat: 'insan', renk: '#F2543F', koyu: '#A8253F', acik: '#FFB4A0', iris: '#3E9A5E', kas: '#C2502C',
+  w: 40, h: 62, L: 50, bas: [6, -42], kol: [15, 13, 12], kolL: 78, bacak: [17, 14, 13], ayak: 1.24, deri: 'insan_ten6',
+  ayakCiz: () => '', pabuc: (p, r, y) => D.ayakkabi('insan_gecemavi', 'insan_beyaz', 'insan_limon', p, r, y, 1.1),
+  bacakCiz(A, E, C, a) { E = diz(E, C, a); const w = this.bacak, m = ara(ara(A, E, .56), ara(E, C, .56), .56); return (yuzey(uzuv(A, E, C, w), 'insan_ten6', 'm') + bant(A, E, C, w, .82, .96, 2.5, 'insan_beyaz') + bant(A, E, C, [24, 25, 24], 0, .42, 0, 'insan_kot', 'm') + bant(A, E, C, w, .46, .68, 3, 'insan_gecemavi') + yuzey(el(m[0] + 4, m[1], 12.5, 13), 'insan_limon', 's')) + this.pabuc(a, a[2], a[3]); },
+  kolCiz(A, E, C, y) { return kol(this, A, E, C, y, 'insan_mercan', .4, 7, 'insan_beyaz') + bant(A, E, C, this.kol, .5, .68, 3, 'insan_gecemavi'); },
+  arka(G, B) { const a = B([-104, -92]), m = B([-66, -44]), c = B([-46, 24]); return yuzey(el(...B([-101, -50]), 11, 12) + el(...B([-70, 8]), 11, 12), 'insan_limon', 's') + yuzey(uzuv(a, m, c, [15, 17, 15]), 'insan_gok', 'm') + cizgi([ara(a, m, .3), ara(m, c, .02), ara(m, c, .75)], 6, '#FFCF45') + yuzey(uzuv(B([-30, -60]), B([-58, -46]), B([-76, -22]), [4.5, 4.5, 4.5]), 'insan_deri', 's'); },
+  govde(G, B, yz, k) { const d = G([[-22, -70], [22, -70], [46, -58], [50, -28], [52, 10], [26, 18], [-26, 18], [-52, 10], [-50, -28], [-46, -58]]);
+    return yuzey(d, 'insan_mercan', 'm') + yuzey(G([[20, -52], [-4, -22], [8, -23], [0, 4], [28, -32], [15, -31], [28, -52]], 0).replace(/^/, ''), 'insan_limon', 's') + cizgi([B([-50, 6]), B([0, 13]), B([50, 6])], 2.4, ko('insan_mercan'), .5) + yuzey(G([[-20, -72], [6, -66], [34, -72], [30, -60], [8, -52], [-16, -60]]), 'insan_beyaz', 's') + temas(d, B, k, 'insan_mercan', 22); },
+  kafa(yz) { const c = yz === 'sikis' ? 7 : 0, P = { sol: [-14, 8], sag: [52, 7], a: 13.5, b: 17, kas: 'none' };
+    const b = pz([[0, -50], [46, -46], [74, -22], [83 + c, 12], [72 + c, 40], [36, 56], [-10, 58], [-54 - c, 47], [-79 - c, 20], [-76, -16], [-50, -42]]);
+    return yuzey(pz([[-70, -34], [-98, -32], [-124, -16], [-122, -5], [-96, -4], [-70, -6]]), 'insan_gecemavi', 's') + kulak(86, 12, 10, 16, 'insan_ten6') + yuzey(b, 'insan_ten6', 'l') + kirp(b, allik(-40, 32, 24, 15) + allik(68, 30, 15, 13)) + kulak(-84, 18, 17, 20, 'insan_ten6')
+      + cil([[-44, 26], [-34, 31], [-26, 25], [60, 27], [68, 32], [73, 25]], '#C2502C')
+      + yuzey(pz([[-70, -30], [-76, -2], [-62, -10], [-54, 4], [-48, -20], [-34, -16], [-24, -34]], true, .1), 'insan_sacKizil', 's') + yuzey(pz([[-14, -44], [-10, -22], [6, -30], [18, -12], [28, -30], [44, -20], [50, -34], [66, -20], [66, -46]], true, .1), 'insan_sacKizil', 's')
+      + cizgi([[-70, -10], [-68, 24], [-50, 46], [-14, 58]], 5, '#3B3A6B') + yuzey(el(-53, 43, 7, 6, 45), 'insan_limon', 's')
+      + yuzey(pz([[-82, -14], [-87, -50], [-60, -86], [-4, -101], [50, -90], [82, -56], [87, -20], [52, -34], [0, -40], [-50, -32]]), 'insan_mercan', 'l') + yuzey(pz([[-14, -99], [12, -99], [26, -66], [28, -40], [-4, -42], [-6, -70]]), 'insan_beyaz', 's')
+      + [[-50, -62, 7, 13, 34], [-28, -76, 6, 12, 24], [54, -66, 6, 13, -30]].map(q => `<path d="${el(...q)}" fill="#6E1836" opacity=".8"/>`).join('') + yuzey(pz([[-85, -20], [-50, -39], [0, -47], [52, -41], [88, -26], [89, -14], [52, -29], [0, -34], [-50, -26], [-83, -7]]), 'insan_gecemavi', 's')
+      + gozler(this, yz, P) + kaslar(yz, P, 25, 12, 3.6, 'insan_sacKizil') + yuzey(pz([[17, 18], [24, 16], [32, 19], [31, 25], [24, 28], [17, 25]]), 'insan_ten6', 's') + `<g transform="translate(23,7) rotate(-8) scale(.82)">${yuzey(pz([[-15, -5], [0, -6], [15, -5], [17, 0], [15, 5], [0, 6], [-15, 5], [-17, 0]]), 'insan_kum', 's')}<rect x="-5" y="-4.500" width="10" height="9" rx="2" fill="#FFF2D8"/></g>`
+      + agiz(22, 38, .92, yz) + (yz === 'mutlu' ? '<rect x="21" y="33.500" width="6" height="7" rx="1.500" fill="#5A1D3C"/>' : yz === 'kizgin' ? '<rect x="21" y="32" width="6" height="5.500" rx="1.500" fill="#5A1D3C"/>' : '') + terle(yz, [-106, -36], [106, -18]); } });
+
+/* ============ 8. Hulusi Dede ============ */
+D.kayit({ id: 'dede', ad: 'Hulusi Dede', kat: 'insan', renk: '#3E9A5E', koyu: '#1B5350', acik: '#A8E3AC', iris: '#4A78A8', kas: '#BFAFC4',
+  w: 58, h: 72, L: 40, bas: [16, -42], kol: [20, 18, 14], kolL: 80, bacak: [27, 23, 19], ayak: 1.12, deri: 'insan_ten7',
+  ayakCiz: (p, r, y) => D.ayakkabi('insan_deri', 'insan_sacSiyah', 'insan_kum', p, r, y, 1),
+  bacakCiz(A, E, C, a) { E = diz(E, C, a, .85); if (Math.abs(a[2]) < 10) C = [C[0], C[1] - 4]; return bant(A, E, C, this.bacak, 0, .93, 0, 'insan_tutun', 'm') + bant(A, E, C, this.bacak, .82, .95, 2, 'insan_tutun'); },
+  kolCiz(A, E, C, y) { return kol(this, A, E, C, y, 'insan_beyaz', .66, 2, 'insan_beyaz'); },
+  govde(G, B, yz, k) { const d = G([[-30, -80], [30, -80], [54, -62], [72, -32], [68, 0], [36, 16], [-34, 16], [-62, 2], [-62, -32], [-50, -62]]);
+    return yuzey(d, 'insan_beyaz', 'l') + yuzey(G([[-62, -26], [-20, -18], [30, -18], [72, -28], [70, 2], [36, 18], [-34, 18], [-63, 4]]), 'insan_tutun', 'm') + yuzey(uzuv(B([-8, -80]), B([2, -50]), B([0, -16]), [4.5, 4.5, 4.5]), 'insan_kiremit', 's') + yuzey(uzuv(B([36, -78]), B([50, -50]), B([46, -18]), [4.5, 4.5, 4.5]), 'insan_kiremit', 's') + yuzey(el(...B([0, -15]), 5, 5) + el(...B([46, -17]), 5, 5), 'insan_altin', 's')
+      + yuzey(G([[-34, -82], [-14, -80], [-18, -50], [-12, -20], [-22, 4], [-40, 8], [-66, -2], [-66, -32], [-52, -62]]), 'insan_zumrut', 'm') + yuzey(G([[44, -76], [56, -50], [60, -20], [64, 0], [73, -6], [76, -32], [60, -62]]), 'insan_zumrut', 's') + yuzey(G([[-54, -30], [-36, -26], [-24, -28], [-26, -10], [-40, -6], [-54, -12]]), 'insan_zumrut', 's')
+      + cizgi([B([-34, -24]), B([-18, -4]), B([-4, -10]), B([0, -16])], 3, '#FFC83A') + temas(d, B, k, 'insan_tutun', 22) + yuzey(G([[14, -58], [-4, -68], [-6, -50], [14, -55], [34, -48], [34, -66]]), 'insan_kiremit', 's'); },
+  kafa(yz) { const c = yz === 'sikis' ? 6 : 0, P = { sol: [-8, 2], sag: [46, 1], a: 11, b: 13.5, kas: 'none' }, u = { mutlu: -12, kizgin: -9, agla: 13, sikis: 5 }[yz] || 0;
+    const b = pz([[0, -56], [38, -48], [56, -20], [66 + c, 10], [76 + c, 38], [60, 64], [22, 78], [-24, 74], [-62 - c, 56], [-72 - c, 28], [-60, -8], [-52, -36], [-30, -52]]);
+    return yuzey(pz([[-54, -34], [-76, -30], [-88, -10], [-80, -2], [-90, 14], [-74, 28], [-58, 18], [-46, -10]]), 'insan_sacAk', 'm') + yuzey(b, 'insan_ten7', 'l') + kirp(b, allik(-34, 26, 22, 15) + allik(62, 24, 13, 13)) + kulak(-64, 18, 13, 19, 'insan_ten7') + yuzey(pz([[-54, -36], [-66, -14], [-56, 2], [-48, -10], [-42, -34]]), 'insan_sacAk', 's')
+      + cizgi([[-26, 14], [-22, 19], [-16, 20]], 2.2, ko('insan_ten7'), .4) + gozler(this, yz, P) + kaslar(yz, P, 23, 15, 5.6, 'insan_sacAk') + agiz(23, 57, .74, yz)
+      + yuzey(pz([[22, 27], [42, 22], [66, 30], [84, 26 + u], [100, 14 + u], [97, 36 + u * .7], [78, 53 + u * .3], [50, 55], [31, 46], [22, 43], [13, 46], [-8, 57], [-38, 55 + u * .3], [-60, 38 + u * .7], [-66, 14 + u], [-48, 27 + u], [-26, 31], [2, 22]]), 'insan_sacAk', 'm') + cizgi([[14, 34], [-10, 43], [-36, 40 + u * .5]], 2.4, ko('insan_sacAk'), .6) + cizgi([[31, 34], [54, 42], [78, 37 + u * .5]], 2.4, ko('insan_sacAk'), .6)
+      + yuzey(pz([[20, 2], [30, 6], [40, 18], [36, 30], [22, 33], [9, 29], [7, 17], [14, 8]]), 'insan_ten7', 'm') + `<ellipse cx="20" cy="15" rx="5" ry="3.500" fill="#fff" opacity=".55"/>`
+      + yuzey(pz([[-62, -24], [-84, -42], [-78, -70], [-38, -88], [16, -90], [60, -76], [78, -52], [66, -40], [20, -38], [-30, -32]]), 'insan_tutun', 'm') + cizgi([[-70, -56], [-28, -72], [24, -74], [64, -60]], 2.4, ko('insan_tutun'), .45) + cizgi([[-20, -86], [-26, -60], [-32, -38]], 2.4, ko('insan_tutun'), .4) + cizgi([[22, -88], [28, -64], [28, -44]], 2.4, ko('insan_tutun'), .4)
+      + yuzey(pz([[2, -46], [36, -54], [74, -54], [100, -38], [106, -25], [84, -27], [48, -34], [10, -34]]), 'insan_tutun', 's') + yuzey(el(-4, -90, 7, 5), 'insan_tutun', 's') + terle(yz, [-102, -30], [100, -4]); } });
+})();

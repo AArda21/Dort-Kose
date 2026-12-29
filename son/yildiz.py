@@ -1,0 +1,12 @@
+from playwright.sync_api import sync_playwright as P
+B='/home/claude/oyun/son/'
+S=['karakter','rig','arac','kat-hayvan0','kat-ako','kat-pele','kat-kurta','alt']
+open(B+'kaynak/_yildiz.html','w').write('''<!doctype html><meta charset=utf-8><style>@font-face{font-family:B;src:url(../varlik/f1.woff2)}@font-face{font-family:B;src:url(../varlik/f2.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F}body{margin:0;font-family:B}</style><body>'''+''.join(f'<script src="{f}.js"></script>' for f in S))
+JS='''()=>{const W=1800,ch=600;let s='';[['ako','Kangal','turuncu'],['pele','Beyaz Pomeranian','mavi'],['kurta','Sibirya Kurdu','ahududu']].forEach(([id,tur,m],r)=>{const k=Dost.kadro[id],y=20+r*(ch+16);s+=`<rect x="20" y="${y}" width="${W-40}" height="${ch}" rx="44" fill="${k.acik}"/><rect x="20" y="${y}" width="${W-40}" height="${ch}" rx="44" fill="#FFF3E2" opacity=".45"/><text x="64" y="${y+78}" font-size="62" fill="${k.koyu}">${k.ad}</text><text x="66" y="${y+116}" font-size="28" fill="${k.koyu}" opacity=".75">${tur}</text>`;
+const koy=(g,x,yy,h,w)=>{s+=`<ellipse cx="${x}" cy="${yy}" rx="${w*.36}" ry="10" fill="#8E3B3D" opacity=".18"/><g class="k" data-x="${x}" data-y="${yy}" data-h="${h}" data-w="${w}">${g}</g>`};
+koy(Dost.kare(id,'n0'),300,y+562,430,440);koy(Dost.kare(id,'t2'),760,y+290,235,330);koy(Dost.kare(id,'k0'),1130,y+290,245,330);koy(Dost.kare(id,'r4'),1510,y+290,235,330);koy(Dost.kare(id,id=='pele'?'m0':'a1'),760,y+568,235,330);koy(Dost.arac('kart',id,'s0',m),1130,y+568,240,340);koy(Dost.tuftuf(id,'u1'),1510,y+568,235,330)});
+const H=3*(ch+16)+24;document.body.innerHTML=`<svg id="s" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="B"><defs>${Dost.tanimlar()}</defs><rect width="${W}" height="${H}" fill="#FBE3CF"/>${s}</svg>`;
+document.querySelectorAll('.k').forEach(g=>{const b=g.getBBox(),d=g.dataset,k=Math.min(d.h/b.height,d.w/b.width);g.setAttribute('transform',`translate(${d.x-(b.x+b.width/2)*k},${d.y-(b.y+b.height)*k}) scale(${k})`)});return [W,H]}'''
+with P() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--allow-file-access-from-files']);er=[];g=b.new_page(viewport={'width':1800,'height':1900});g.on('pageerror',lambda e:er.append(str(e)))
+    g.goto('file://'+B+'kaynak/_yildiz.html');g.evaluate("Promise.all([document.fonts.load('30px B','abc'),document.fonts.load('30px B','İşğ')])");print(g.evaluate(JS),er);g.wait_for_timeout(300);g.locator('#s').screenshot(path=B+'yildiz.png',timeout=120000);b.close()

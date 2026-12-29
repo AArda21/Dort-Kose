@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Kapıyı Kır!</title>
+<meta name="claude:search" content="2D parti oyunu: tavşan, penguen, ayı ve koala okul tuvaletinde yan yana dört kapıyı tekmeleyerek kırmaya çalışır. Aynı telefonda 1-4 kişi oynar, en hızlı basan kazanır, boş yerlere bot girer. Turkish cute animal button mashing party mini game, soft pastel look.">
+<style>
+@font-face{font-family:Baloo;font-weight:400 900;src:url(f1.woff2) format("woff2")}
+@font-face{font-family:Baloo;font-weight:400 900;src:url(f2.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#F6CDB0;color:#5A3A4A;font-family:Baloo,sans-serif;font-weight:800;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#oyun{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden;touch-action:none}
+#sahne{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;will-change:transform}
+#bg{position:absolute;display:block}#c{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;background:none;padding:0;margin:0}
+button:focus-visible{outline:4px solid #4C8FE2;outline-offset:2px}
+.kose{position:absolute;width:calc(27*var(--b));transition:transform .06s}
+.kose canvas{display:block;width:100%}
+.kose b{position:absolute;left:42%;right:7%;top:0;height:78%;display:flex;align-items:center;justify-content:center;text-align:center;color:#FFFDF5;font-size:calc(3.7*var(--b));line-height:1;text-shadow:0 calc(.4*var(--b)) 0 rgba(90,30,50,.45);padding-top:calc(.8*var(--b))}
+.kose span{position:absolute;left:50%;bottom:calc(-2.2*var(--b));transform:translateX(-50%);font-size:calc(3.7*var(--b));line-height:1.25;padding:calc(.3*var(--b)) calc(2.2*var(--b)) 0;border-radius:calc(3*var(--b));white-space:nowrap;box-shadow:0 calc(.6*var(--b)) 0 rgba(120,50,50,.3)}
+.su{left:calc(2*var(--b));top:calc(3*var(--b));transform:rotate(180deg)}.gu{right:calc(2*var(--b));top:calc(3*var(--b));transform:rotate(180deg)}
+.sa{left:calc(2*var(--b));bottom:calc(3.4*var(--b))}.ga{right:calc(2*var(--b));bottom:calc(3.4*var(--b))}
+.sa.bs,.ga.bs{transform:translateY(calc(1.2*var(--b))) scale(.94)}.su.bs,.gu.bs{transform:translateY(calc(-1.2*var(--b))) rotate(180deg) scale(.94)}
+.bos canvas{opacity:.72}
+#logo{position:absolute;left:0;right:0;top:calc(2.5*var(--b));margin:0;text-align:center;font-size:calc(17*var(--b));line-height:1;color:#FFFAEF;text-shadow:0 calc(.9*var(--b)) 0 #C2496E,0 calc(1.8*var(--b)) 0 #97275F,0 calc(3*var(--b)) calc(2*var(--b)) rgba(120,40,50,.35);pointer-events:none}
+.menu{position:absolute;left:0;right:0;bottom:calc(4*var(--b));display:none;justify-content:center;align-items:center;pointer-events:none}
+.menu button{pointer-events:auto;background:#FFFAEF;border-radius:calc(8*var(--b));font-size:calc(4.6*var(--b));line-height:1;height:calc(12*var(--b));min-height:44px;padding:calc(.8*var(--b)) calc(3.6*var(--b)) 0;margin:0 calc(1*var(--b));box-shadow:0 calc(1.4*var(--b)) 0 #D79A82;white-space:nowrap}
+.menu .ana{background:#EC6484;color:#FFFAEF;font-size:calc(9*var(--b));height:calc(17*var(--b));border-radius:calc(9*var(--b));padding:calc(1.4*var(--b)) calc(7*var(--b)) 0;box-shadow:0 calc(1.9*var(--b)) 0 #A93368}
+.menu button:active{transform:translateY(calc(1*var(--b)))}
+#sayi{position:absolute;left:0;right:0;top:50%;margin-top:calc(-24*var(--b));text-align:center;font-size:calc(40*var(--b));line-height:1;color:#FFFAEF;text-shadow:0 calc(1.4*var(--b)) 0 #C2496E,0 calc(2.8*var(--b)) 0 #97275F;opacity:0;pointer-events:none}
+#sayi.v{animation:s .7s ease-out}@keyframes s{0%{opacity:0;transform:scale(1.7)}22%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.85)}}
+#afisk{position:absolute;left:0;right:0;top:calc(5*var(--b));text-align:center;display:none;pointer-events:none}
+#afis{display:inline-block;color:#FFFDF5;font-size:calc(12*var(--b));line-height:1;border:calc(1*var(--b)) solid;border-radius:calc(10*var(--b));padding:calc(2.4*var(--b)) calc(7*var(--b)) calc(1*var(--b));box-shadow:0 calc(1.8*var(--b)) 0 rgba(120,50,50,.4)}
+#liste{position:absolute;left:calc(4*var(--b));top:calc(24*var(--b));display:none}
+#liste.sag{left:auto;right:calc(4*var(--b))}
+#liste div{border-left:calc(2.2*var(--b)) solid;border-radius:calc(3*var(--b));padding:calc(1.4*var(--b)) calc(3*var(--b)) calc(.6*var(--b));margin-bottom:calc(1.5*var(--b));font-size:calc(4.2*var(--b));line-height:1.1}
+#liste b{display:block;font-size:calc(5.6*var(--b))}
+[data-e=lobi] #lm,[data-e=sonuc] #sm{display:flex}[data-e=ara] #afisk,[data-e=sonuc] #afisk,[data-e=sonuc] #liste{display:block}
+body:not([data-e=lobi]) #logo,[data-e=ara] .kose,[data-e=sonuc] .kose{display:none}
+#kadro{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:#FBE3CF;padding:calc(3*var(--b)) calc(4*var(--b));flex-direction:column}
+[data-e=kadro] #kadro{display:flex}[data-e=kadro] .kose,[data-e=kadro] #logo{display:none}
+#kadro button{touch-action:manipulation}
+#slotlar{display:flex;justify-content:center;flex:none}
+#slotlar button{display:flex;align-items:center;color:#FFFDF5;font-size:calc(4.2*var(--b));border-radius:calc(9*var(--b));padding:calc(1*var(--b)) calc(3.4*var(--b)) calc(1*var(--b)) calc(1*var(--b));margin:0 calc(1*var(--b));opacity:.62;border:calc(.9*var(--b)) solid transparent}
+#slotlar .sec{opacity:1;border-color:#fff;box-shadow:0 calc(1*var(--b)) calc(2*var(--b)) rgba(120,50,50,.35)}
+#slotlar span{padding-top:calc(.8*var(--b))}
+.yk,.yb{display:block;background-repeat:no-repeat;border-radius:50%}.yk{width:calc(12*var(--b));height:calc(12*var(--b));margin-right:calc(1.6*var(--b))}
+#kg{flex:1 1 auto;display:flex;min-height:0;margin:calc(2.4*var(--b)) 0}
+#katlar{flex:none;width:calc(38*var(--b));overflow-y:auto;-webkit-overflow-scrolling:touch}
+#katlar button{display:block;width:calc(100% - 2*var(--b));text-align:left;background:#F3C9B0;border-radius:calc(3.4*var(--b));font-size:calc(4.8*var(--b));min-height:max(38px,calc(9.6*var(--b)));padding:calc(.8*var(--b)) calc(3*var(--b)) 0;margin-bottom:calc(1.2*var(--b))}
+#katlar .sec{background:#7A3A4A;color:#FFFAEF}
+#izgara{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#FFFAEF;border-radius:calc(4*var(--b));padding:calc(2*var(--b));display:flex;flex-wrap:wrap;align-content:flex-start}
+#izgara button{width:calc(28*var(--b));margin:calc(.8*var(--b));padding:calc(1.4*var(--b)) 0 calc(.8*var(--b));border-radius:calc(4*var(--b));border:calc(.8*var(--b)) solid transparent;background:#FCEBDC}
+#izgara p{width:100%;margin:calc(.6*var(--b)) calc(1.4*var(--b)) 0;font-size:calc(4.6*var(--b));line-height:1.2;color:#C2496E}
+#izgara .yb{width:calc(20*var(--b));height:calc(20*var(--b));margin:0 auto}
+#izgara span{display:block;font-size:calc(3.9*var(--b));line-height:1.15;padding-top:calc(1*var(--b));white-space:nowrap}
+#izgara .sec{background:#fff;box-shadow:0 calc(1*var(--b)) 0 rgba(120,50,50,.2)}#izgara .dolu{opacity:.6}
+#kalt{flex:none;display:flex;justify-content:center}
+#kalt button{background:#FFFAEF;border-radius:calc(8*var(--b));font-size:calc(5*var(--b));min-height:max(42px,calc(11*var(--b)));padding:calc(.8*var(--b)) calc(6*var(--b)) 0;margin:0 calc(1.2*var(--b));box-shadow:0 calc(1.2*var(--b)) 0 #D79A82}
+#kalt #kapat{background:#EC6484;color:#FFFAEF;box-shadow:0 calc(1.2*var(--b)) 0 #A93368}
+#yukle{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}#sayi.v{animation:none;opacity:1}[data-e=lobi] #sayi{opacity:0}}
+</style>
+</head>
+<body data-e="lobi">
+<div id="oyun">
+<div id="sahne"><img id="bg" alt=""><canvas id="c" aria-label="Okul tuvaletinde yan yana dört kapı ve dört hayvan"></canvas></div>
+<h1 id="logo">Kapıyı Kır!</h1>
+<div id="sayi" aria-live="assertive"></div><div id="afisk"><span id="afis"></span></div><div id="liste"></div>
+<div class="menu" id="lm"><button id="bot">Botlar: Orta</button><button class="ana" id="basla">BAŞLA</button><button id="kadroac">Karakterler</button><button id="ses">Ses: Açık</button></div>
+<div class="menu" id="sm"><button class="ana" id="tekrar">TEKRAR</button><button id="menu">Menü</button></div>
+<div id="kadro" class="menu2">
+<div id="slotlar"></div>
+<div id="kg"><div id="katlar"></div><div id="izgara"></div></div>
+<div id="kalt"><button id="karis">Karıştır</button><button id="kapat">Tamam</button></div>
+</div>
+<div id="yukle">Yükleniyor…</div>
+</div>
+<script>window.onerror=function(){if(!window.__ok){var y=document.getElementById("yukle");if(y)y.textContent="Bu telefonda Android System WebView eski. Play Store'dan güncelleyip tekrar aç."}}</script>
+<script src="oyun.js"></script>
+</body>
+</html>

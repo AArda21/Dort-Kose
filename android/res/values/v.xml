@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="ad">Dört Köşe</string><color name="zemin">#FFF3DC</color><color name="koyu">#2C9FE6</color>
+<style name="Tam" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@color/koyu</item><item name="android:windowFullscreen">true</item></style></resources>
